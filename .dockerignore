@@ -4,3 +4,4 @@ worker-data/
 node_modules/
 .git/
 .vercel/
+dist/

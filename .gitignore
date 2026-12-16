@@ -4,3 +4,4 @@
 .vercel/
 node_modules/
 worker-data/
+dist/
