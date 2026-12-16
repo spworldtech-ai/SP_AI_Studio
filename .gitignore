@@ -1,0 +1,6 @@
+.env
+.env.*
+!.env.sample
+.vercel/
+node_modules/
+worker-data/

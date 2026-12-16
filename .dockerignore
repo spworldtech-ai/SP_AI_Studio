@@ -1,0 +1,6 @@
+.env
+.env.*
+worker-data/
+node_modules/
+.git/
+.vercel/
