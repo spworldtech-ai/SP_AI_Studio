@@ -1,0 +1,19 @@
+{
+  "name": "sp-worldtech-ai-studio",
+  "version": "5.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "worker": "node scripts/start-worker.js",
+    "test": "node --test tests/*.test.js",
+    "db:check": "node scripts/start-worker.js --check-db",
+    "env:sync": "node scripts/env-tools.js --sync",
+    "env:check": "node scripts/env-tools.js"
+  },
+  "engines": {
+    "node": "22.x"
+  },
+  "dependencies": {
+    "mongodb": "7.10.1"
+  }
+}

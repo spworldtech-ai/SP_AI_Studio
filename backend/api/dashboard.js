@@ -1,0 +1,3 @@
+import {readFile} from 'node:fs/promises';
+import {authorized,origin,redirect} from '../lib/auth.js';
+export default async function handler(req,res){res.setHeader('Cache-Control','private, no-store');if(req.method!=='GET')return res.status(405).json({error:'Method not allowed'});if(!authorized(req)){try{return redirect(res,origin()+'/?error=login');}catch{return res.status(401).json({error:'Google sign-in required'});}}try{const html=await readFile(new URL('../private/dashboard.html',import.meta.url),'utf8');res.setHeader('Content-Type','text/html; charset=utf-8');res.status(200).send(html);}catch{return res.status(500).json({error:'Dashboard build unavailable'});}}

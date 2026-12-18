@@ -1,10 +1,18 @@
 .env
 .env.*
 !.env.sample
+!.env.example
 .vercel/
 node_modules/
 worker-data/
 dist/
 
-.vercel
-.env*
+# Never stage source/private configuration archives
+*.zip
+
+.env
+.env.*
+!.env.sample
+node_modules/
+*.zip
+.vercel/

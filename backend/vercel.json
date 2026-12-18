@@ -1,0 +1,33 @@
+{
+  "framework": null,
+  "crons": [
+    {
+      "path": "/api/daily",
+      "schedule": "0 8 * * *"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        }
+      ]
+    }
+  ],
+  "functions": {
+    "api/dashboard.js": {
+      "includeFiles": "private/dashboard.html"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "sp-worldtech-studio-frontend",
+  "version": "5.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "configure:backend": "node --env-file-if-exists=.env scripts/set-backend.js"
+  },
+  "engines": {
+    "node": "22.x"
+  }
+}

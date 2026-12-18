@@ -1,0 +1,47 @@
+{
+  "rewrites": [
+    {
+      "source": "/dashboard.html",
+      "destination": "https://REPLACE-WITH-BACKEND.vercel.app/api/dashboard"
+    },
+    {
+      "source": "/api/:path*",
+      "destination": "https://REPLACE-WITH-BACKEND.vercel.app/api/:path*"
+    },
+    {
+      "source": "/terms",
+      "destination": "/terms.html"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacy.html"
+    }
+  ],
+  "framework": null,
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    },
+    {
+      "source": "/health.json",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    }
+  ]
+}
