@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { initEnv } from '../scripts/init-env.js';
 const read = name => readFile(new URL('../'+name,import.meta.url),'utf8');
 test('matching templates contain blank credentials and safe automation defaults',async()=>{
- const sample=await read('.env.sample');
+ const sample=await read('backend/.env.sample');
  // Compare schema, not private local values: tests also work on configured installs.
  const keys=text=>[...text.matchAll(/^([A-Z][A-Z0-9_]*)=/gm)].map(m=>m[1]);
  assert.equal(new Set(keys(sample)).size,keys(sample).length);
@@ -18,7 +18,7 @@ test('matching templates contain blank credentials and safe automation defaults'
 test('environment initializer never overwrites existing settings',async()=>{
  const dir=await mkdtemp(join(tmpdir(),'studio-env-'));
  try{
-  const sample=await read('.env.sample');await writeFile(join(dir,'.env.sample'),sample);
+  const sample=await read('backend/.env.sample');await writeFile(join(dir,'.env.sample'),sample);
   assert.equal(await initEnv(dir),true);assert.equal(await readFile(join(dir,'.env'),'utf8'),sample);
   const existing='GEMINI_API_KEY=test-only\nCUSTOM_SETTING=keep\n';await writeFile(join(dir,'.env'),existing);
   assert.equal(await initEnv(dir),false);assert.equal(await readFile(join(dir,'.env'),'utf8'),existing);

@@ -1,6 +1,12 @@
-Active backend: 23/23 tests passed (mocked Google OAuth, access control, rendering, storage, worker).
-Legacy root regression suite: 15/15 passed.
-Frontend build passed.
-Browser preview attempt blocked by environment local-network restrictions (ERR_BLOCKED_BY_ADMINISTRATOR); visual and browser interaction checks were not completed.
-No live external provider, DNS, database or production deployment verified.
-Auth/API/worker plan unchanged; private credential fields preserved, only frontend/backend origin fields changed.
+Homepage and branding update
+Node 22: backend tests 25/25; root tests 15/15. Frontend and root preview build successful.
+Chromium offline DOM rendering (assets embedded): 320, 375, 540, 600, 768, 1024, 1151, 1280, 1366, 1686, 1920px; no horizontal page overflow; full Google login button visible; logo loaded; menu and gallery tested.
+Browser network navigation blocked by environment. Real deployed OAuth and MongoDB not verified. Offline npm ci could not retrieve uncached dependency; tests passed using existing/mock dependency paths.
+
+Environment consolidation update
+Node 22: backend 26/26; root 15/15; frontend build successful. Actual frontend/.env and backend/.env byte-for-byte equal to prior archive. Exactly four local configuration files; redundant root/backend/worker templates and worker .env removed. Shared loader tested with host precedence and encryption alias fallback. Root env:init verified non-overwriting. Sample credentials cleared and no other text files found containing matching live secret values in the scan. env:check reports missing YOUTUBE_CLIENT_SECRET, TIKTOK_CLIENT_KEY, TIKTOK_CLIENT_SECRET and WORKER_URL. Live MongoDB, Google OAuth, provider authorization, and hosted worker were not tested. No changes made to hosted environment settings. Previous responsive browser test results apply to unchanged homepage assets/styles.
+
+Separate frontend administrator and creator portals
+Node 22: backend 36/36; root 15/15; frontend build successful. Three new tests cover signed admin OAuth intent, creator rejection from admin routes and price controls, and separate frontend shells with deferred private-data scripts. Both real .env files byte-for-byte unchanged; exactly four env files. Browser navigation blocked by environment; no live Google sign-in or live provider checks. Paystack remains sandbox-only, exposed keys were not copied. See ADMIN_PORTAL.md.
+
+CSS preview update: backend 37/37, root 15/15; frontend build passed. Offline Chromium layout checks 16/16 with inlined assets; actual file/HTTPS navigation blocked by environment.

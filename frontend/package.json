@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build.js",
-    "configure:backend": "node --env-file-if-exists=.env scripts/set-backend.js"
+    "configure:backend": "node --env-file-if-exists=.env scripts/set-backend.js",
+    "check:live": "node scripts/check-live.js"
   },
   "engines": {
     "node": "22.x"

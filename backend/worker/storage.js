@@ -29,7 +29,7 @@ export async function openStorage(env=process.env,dir){
   const name=env.MONGODB_DB||'sp_ai_studio';if(!/^[a-zA-Z0-9_-]{1,63}$/.test(name))throw Error('Invalid MONGODB_DB');
   const {MongoClient,ServerApiVersion}=await import('mongodb');
   const client=new MongoClient(env.MONGODB_URI,{serverApi:{version:ServerApiVersion.v1},serverSelectionTimeoutMS:8000,connectTimeoutMS:8000,socketTimeoutMS:15000,maxPoolSize:5,writeConcern:{w:'majority'}});
-  try{await client.connect();const db=client.db(name);const ping=()=>db.command({ping:1});await ping();const collection=db.collection('video_jobs');await collection.createIndex({state:1});const store=mongoJobStore(collection,ping,()=>client.close());store.connections=db.collection('social_connections');
+  try{await client.connect();const db=client.db(name);const ping=()=>db.command({ping:1});await ping();const collection=db.collection('video_jobs');await collection.createIndex({state:1});const store=mongoJobStore(collection,ping,()=>client.close());store.connections=db.collection('social_connections');store.db=db;store.client=client;
     if(env.MIGRATE_LEGACY_JOBS==='true'){const local=await fileJobStore(dir).load();await store.insert(local);}
     return store;
   }catch(e){await client.close().catch(()=>{});throw e;}

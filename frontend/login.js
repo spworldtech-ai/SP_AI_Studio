@@ -1,0 +1,1 @@
+import {session,queryError,setStatus,setGoogleLinks,onProduction} from './portal-session.js';setGoogleLinks();setStatus(queryError()||(!onProduction()?'Local preview. Google login opens the deployed HTTPS website.':''));try{const user=await session();if(user)location.replace(user.role==='admin'?'/admin.html':'/dashboard.html');}catch(e){setStatus(e.message);}

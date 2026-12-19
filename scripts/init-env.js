@@ -14,7 +14,10 @@ export async function initEnv(dir = process.cwd()) {
 
 if (process.argv[1] && resolve(process.argv[1]) === resolve(import.meta.filename)) {
   try {
-    console.log(await initEnv() ? 'Created .env from .env.sample.' : 'Existing .env preserved unchanged.');
+    const root = resolve(import.meta.dirname, '..');
+    for (const name of ['frontend', 'backend']) {
+      console.log(name + ': ' + (await initEnv(resolve(root, name)) ? 'Created .env from .env.sample.' : 'Existing .env preserved unchanged.'));
+    }
   } catch {
     console.error('Environment initialization failed. Check .env.sample and directory permissions.');
     process.exitCode = 1;

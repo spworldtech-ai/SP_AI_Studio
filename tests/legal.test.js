@@ -11,7 +11,7 @@ test('public legal pages include static content and reciprocal navigation',()=>{
   assert.ok(html.includes('href="/legal.css"'));
   assert.doesNotMatch(html,/<script\b|<form\b/);
  }
- const dashboard=read('backend/private/dashboard.html');
+ const dashboard=read('frontend/admin.html');
  for(const id of ['termsUrl','privacyUrl'])assert.ok(dashboard.includes(`id="${id}" readonly`));
  for(const url of ['/terms.html','/privacy.html'])assert.ok(dashboard.includes(`href="${url}"`));
  const config=JSON.parse(read('vercel.json'));

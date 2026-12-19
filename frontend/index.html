@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071322">
 <title>SP WorldTech | AI Automation Studio</title>
+<link rel="icon" type="image/png" href="./assets/favicon.png"><link rel="apple-touch-icon" href="./assets/icon-192.png"><link rel="manifest" href="./manifest.webmanifest">
 <style>
 /* SP WorldTech • Homepage design. All imagery is local. */
 :root{color-scheme:dark;--navy:#050e1e;--panel:#091b30;--panel2:#102039;--line:#23405d;--text:#f6f8ff;--muted:#aabdd4;--cyan:#00dafa;--blue:#168dff;--purple:#6a35f5;--pink:#d64be9;--green:#26d35d;--gradient:linear-gradient(108deg,#4b19f7,#8a36f7 60%,#d350df);font-family:Inter,"Segoe UI",Arial,sans-serif;background:var(--navy);color:var(--text);font-size:16px}
@@ -21,8 +22,20 @@
 
 .access-banner{padding:7px 3%;background:#0b1b30;color:#a9c8e8;font-size:12px;display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap}.access-banner #loginStatus{color:#ffce97}.google-login{display:inline-flex;align-items:center;gap:9px;white-space:nowrap}.google-login svg{background:white;border-radius:50%;padding:2px}.social-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.status-label{background:#263a52!important;color:#bcd6f2!important}.plan .bar-label small{white-space:normal}.gallery-note{font-size:12px;color:#aabdd4;margin:4px 0 9px}.status a{font-size:12px;color:#76d8ff;display:block;margin-top:8px}
 @media(max-width:760px){.actions .google-login{display:inline-flex;font-size:11px;padding:8px}.google-login svg{width:16px;height:16px}.access-banner{padding:7px 16px}.access-banner span{font-size:11px}}
+
+/* Responsive layout: no page-wide horizontal overflow, including zoomed desktop. */
+html{scroll-padding-top:16px} .header{width:100%;height:auto;min-height:66px;gap:clamp(8px,1vw,18px);padding:10px clamp(12px,2vw,32px);flex-wrap:nowrap}
+.header .brand{flex:0 1 auto;min-width:0;margin-right:0}.header .logo{width:52px;height:52px;object-fit:contain;flex-shrink:0;border-radius:10px;background:#050e1e;box-shadow:0 0 10px #1894ff30}.brand-copy{font-size:clamp(15px,1.35vw,23px)}.brand-copy small{font-size:clamp(10px,.85vw,14px)}
+.header .tagline{display:none}.header .nav{margin-left:auto;gap:clamp(2px,.35vw,7px);min-width:0}.header .nav-link{padding:8px clamp(5px,.5vw,9px);font-size:clamp(12px,.85vw,14px)}.header .actions{flex:0 0 auto;margin-left:0}.header .google-login{display:inline-flex;min-height:42px;padding:10px clamp(12px,1.2vw,20px);font-size:clamp(12px,.9vw,14px);white-space:nowrap;max-width:100%}
+.hero-copy{min-width:0}.hero-actions{padding-left:0;flex-wrap:wrap;gap:10px}.hero-actions .btn{min-width:0;max-width:100%;height:auto;min-height:44px;padding:10px 18px}.checks span{white-space:normal}.feature strong,.feature small{white-space:normal;overflow-wrap:anywhere}.feature small{overflow:visible}.panel .section-title,.bar-label,.social{white-space:normal}.status-list,.status-row{min-width:0}.status-row b{white-space:normal;text-align:right}.next{right:2px}.section-head{flex-wrap:wrap}.text-link{max-width:100%}.video-title{overflow-wrap:anywhere}.panels>*{min-width:0}.sidebar{min-width:0}.footer{overflow-wrap:anywhere}
+@media(min-width:1850px){.header .tagline{display:block;flex:1 1 auto;white-space:normal;min-width:0}}
+@media(max-width:1450px){.panels{grid-template-columns:repeat(2,minmax(0,1fr))}.status{grid-column:1/-1}.feature-strip{grid-template-columns:repeat(3,minmax(0,1fr));margin-left:2%}.feature:nth-child(-n+3){border-bottom:1px solid #315273}}
+@media(max-width:1150px){.header{flex-wrap:wrap;position:relative}.header .brand{margin-right:auto}.header .menu-toggle{display:grid;place-items:center;flex:0 0 38px;border:1px solid #284762;background:#11233a;border-radius:8px;width:38px;height:38px}.header .nav{display:none;position:static;order:4;width:100%;flex:1 0 100%;margin:0;padding:8px 0;flex-wrap:wrap;white-space:normal;border-top:1px solid var(--line);background:none}.header .nav.open{display:flex}.hero-copy{width:51%;margin-left:26%}.hero-actions .btn{font-size:13px}.hero-actions .primary,.hero-actions .secondary{min-width:0}}
+@media(max-width:760px){.header .logo{width:43px;height:43px}.header .brand-copy{font-size:16px}.header .brand-copy small{font-size:10px}.header .google-login{font-size:12px;padding:9px 12px}.hero-copy{width:auto;margin:0}.hero-actions .btn{font-size:12px}.panels{grid-template-columns:minmax(0,1fr)}.status{grid-column:auto}.feature-strip{grid-template-columns:repeat(2,minmax(0,1fr));margin-left:12px}.social-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sidebar{max-width:100%}}
+@media(max-width:540px){.header .brand{flex:1 1 auto}.header .menu-toggle{order:2}.header .actions{order:3;flex:1 0 100%;width:100%}.header .google-login{width:100%;font-size:14px}.header .brand-copy{white-space:normal}.header .nav{order:4}.access-banner{overflow-wrap:anywhere}.hero-actions .btn{width:100%}.hero-copy{padding-inline:15px}.gallery-note{overflow-wrap:anywhere}}
+
 </style>
-</head>
+<link rel="stylesheet" href="./global-ui.css"><link rel="stylesheet" href="./install-app.css"><script defer src="./install-app.js"></script></head>
 <body>
 <!-- Reusable, self-contained SVG icons. -->
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><defs>
@@ -50,7 +63,7 @@
 <symbol id="camera" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></symbol>
 </defs></svg>
 <header class="header" id="home-page">
-  <a class="brand" href="#home-page" aria-label="SP WorldTech home"><span class="logo">SP</span><span class="brand-copy">SP WORLDTECH<small>AI AUTOMATION STUDIO</small></span></a>
+  <a class="brand" href="#home-page" aria-label="SP WorldTech home"><img class="logo" src="assets/icon-192.png" alt="" width="52" height="52"><span class="brand-copy">SP WORLDTECH<small>AI AUTOMATION STUDIO</small></span></a>
   <div class="tagline">AI Video Generation · Auto Publish · Gospel · Robotics · Tech · Education</div>
   <nav class="nav" id="navigation" aria-label="Main navigation">
     <a class="nav-link active" href="#home-page"><i data-icon="home"></i>Home</a><button class="nav-link" data-action="create"><i data-icon="video"></i>Create</button><a class="nav-link" href="#automation"><i data-icon="calendar"></i>Automation</a><a class="nav-link" href="#videos"><i data-icon="play"></i>Videos</a><a class="nav-link" href="#analytics"><i data-icon="chart"></i>Analytics</a><a class="nav-link" href="/dashboard.html"><i data-icon="tag"></i>Studio</a>
@@ -58,7 +71,7 @@
   <div class="actions"><a class="btn primary google-login" data-auth="google" href="/api/auth?action=start"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2.1H12v4h5.4a4.6 4.6 0 0 1-2 3v2.6h3.3c1.9-1.8 2.9-4.3 2.9-7.5Z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.7-2.3l-3.3-2.6c-.9.6-2.1 1-3.4 1-2.6 0-4.8-1.7-5.6-4H3v2.7A10 10 0 0 0 12 22Z"/><path fill="#FBBC05" d="M6.4 14.1a6 6 0 0 1 0-4.2V7.2H3a10 10 0 0 0 0 9.6Z"/><path fill="#EA4335" d="M12 5.9c1.5 0 2.8.5 3.8 1.5l2.9-2.8A9.6 9.6 0 0 0 12 2a10 10 0 0 0-9 5.2l3.4 2.7A6 6 0 0 1 12 5.9Z"/></svg>Continue with Google</a></div>
   <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navigation"><i data-icon="menu"></i></button>
 </header>
-<div class="access-banner"><span>PRIVATE WORKSPACE · Authorized Google account only · Registration disabled</span><span id="loginStatus" role="status" aria-live="polite"></span></div>
+<div class="access-banner"><span>CREATOR STUDIO · Secure Google sign-in · Registration available</span><button type="button" class="sp-install" data-sp-install aria-label="Install SP WorldTech AI Studio"><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="13" rx="2"/><path d="M12 6v7m-3-3 3 3 3-3M8 21h8m-4-5v5"/></svg><span>Install App</span></button><span id="loginStatus" role="status" aria-live="polite"></span></div>
 <main>
   <section class="hero" aria-label="AI video automation platform">
     <div class="hero-copy"><span class="eyebrow">AI VIDEO AUTOMATION PLATFORM</span><h1>Generate &amp; Publish<br><span>Original AI</span> Videos Daily</h1><p>Create original narrated videos with AI and schedule<br class="desktop-break"> reviewed content for social media — <strong>Gospel, Technology,</strong> Robotics, Education and more.</p><div class="checks"><span><i class="check">✓</i> AI Video Generation</span><span><i class="check">✓</i> Scheduled Publishing</span><span><i class="check">✓</i> Multi-Platform</span><span><i class="check">✓</i> Gospel &amp; Bible Content</span></div><div class="hero-actions"><button class="btn primary" data-action="create"><i data-icon="play"></i> Start Creating Videos <i data-icon="arrow"></i></button><button class="btn secondary" data-action="demo"><i data-icon="play"></i> Explore Samples</button></div></div>
@@ -94,7 +107,7 @@
     <button class="tile" data-filter="robotics" aria-label="AI and Robotics"><img src="assets/tile-robotics.webp" alt="AI & Robotics"></button><button class="tile" data-filter="gospel" aria-label="Gospel and Preaching"><img src="assets/tile-gospel.webp" alt="Gospel & Preaching"></button><button class="tile" data-filter="bible" aria-label="Bible Stories"><img src="assets/tile-bible.webp" alt="Bible Stories"></button><button class="tile" data-filter="programming" aria-label="Programming and Coding"><img src="assets/tile-programming.webp" alt="Programming & Coding"></button><button class="tile" data-filter="education" aria-label="Education and Learning"><img src="assets/tile-education.webp" alt="Education & Learning"></button><button class="tile" data-filter="business" aria-label="Business and Automation"><img src="assets/tile-business.webp" alt="Business & Automation"></button><button class="tile" data-filter="science" aria-label="Science and Discovery"><img src="assets/tile-science.webp" alt="Science & Discovery"></button>
   </section>
 </main>
-<footer class="footer"><span>© SP WorldTech AI Automation Studio · Private studio · Illustrative public gallery</span><div class="footer-links"><a href="/terms.html">Terms of Service</a><a href="/privacy.html">Privacy Policy</a><a href="https://aistudio.spworldtech.com/">aistudio.spworldtech.com</a></div></footer>
+<footer class="footer"><span>© SP WorldTech AI Automation Studio · Creator studio · Illustrative public gallery</span><div class="footer-links"><a href="/terms.html">Terms of Service</a><a href="/privacy.html">Privacy Policy</a><a href="/login.html">Creator login</a><a href="/register.html">Register</a><a href="/admin.html">Admin portal</a><a href="https://aistudio.spworldtech.com/">aistudio.spworldtech.com</a></div></footer>
 <dialog class="dialog" id="dialog" aria-labelledby="dialog-title"><button class="close" aria-label="Close dialog">×</button><h2 id="dialog-title"></h2><div id="dialog-body"></div><form method="dialog"><button class="btn">Close</button></form></dialog>
 <script>
 /* Public sample gallery. Actual jobs and account information stay in the protected dashboard. */
@@ -120,15 +133,19 @@ function renderGallery(){
 function selectCategory(filter){category=filter;offset=0;document.querySelectorAll('.category').forEach(b=>{const active=b.dataset.filter===filter;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});const match=document.querySelector(`.category[data-filter="${filter}"]`);document.getElementById('gallery-heading').textContent=filter==='all'?'Sample Video Concepts':match?.textContent.trim()||'Video Library';renderGallery();}
 document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{selectCategory(b.dataset.filter);if(!b.classList.contains('category'))document.getElementById('videos').scrollIntoView({behavior:'smooth',block:'nearest'});}));
 document.getElementById('all-videos').onclick=()=>selectCategory('all');
-const signIn=()=>{if(location.protocol==='file:'){showDialog('Private Studio','<p>Open the deployed HTTPS studio to continue with Google.</p>');return;}location.assign('/api/auth?action=start');};
+const studioOrigin='https://aistudio.spworldtech.com';
+const studioURL=path=>location.origin===studioOrigin?path:studioOrigin+path;
+const signIn=()=>location.assign(studioURL('/api/auth?action=start'));
+document.querySelector('[data-auth="google"]').href=studioURL('/api/auth?action=start');
+document.querySelectorAll('a[href="/dashboard.html"]').forEach(a=>a.href=studioURL('/dashboard.html'));
 document.querySelectorAll('[data-action="create"], [data-action="login"]').forEach(b=>b.onclick=signIn);
 document.querySelectorAll('[data-action="demo"]').forEach(b=>b.onclick=()=>{selectCategory('all');document.getElementById('videos').scrollIntoView({behavior:'smooth'});});
-document.querySelectorAll('[data-platform]').forEach(b=>b.onclick=()=>showDialog('Connect '+b.dataset.platform,'<p>Account connections are managed inside your private workspace. Sign in to use the official authorization flow.</p><p><a class="btn primary" href="/api/auth?action=start">Continue with Google</a></p>'));
-if(location.protocol==='file:')document.querySelector('[data-auth="google"]').addEventListener('click',e=>{e.preventDefault();signIn();});
+document.querySelectorAll('[data-platform]').forEach(b=>b.onclick=()=>showDialog('Connect '+b.dataset.platform,'<p>Platform publishing is managed by the administrator. Sign in to create your own videos.</p><p><a class="btn primary" href="'+studioURL('/api/auth?action=start')+'">Continue with Google</a></p>'));
+
 dialog.querySelector('.close').onclick=()=>dialog.close();dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
 const menu=document.querySelector('.menu-toggle'),nav=document.getElementById('navigation');menu.onclick=()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));};nav.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');});
 renderGallery();
 </script>
-<script type="module" src="./auth-ui.js"></script>
-</body>
+
+<script src="./page-bootstrap.js" data-modules="auth-ui.js global-ui.js"></script></body>
 </html>

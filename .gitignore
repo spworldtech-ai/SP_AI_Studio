@@ -16,11 +16,3 @@ dist/
 node_modules/
 *.zip
 .vercel/
-
-.env
-.env.*
-!.env.sample
-!.env.example
-node_modules/
-.vercel/
-worker-data/

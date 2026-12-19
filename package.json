@@ -4,9 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "worker": "node worker/server.js",
+    "worker": "npm --prefix backend run worker",
     "test": "node --test tests/*.test.js",
-    "db:check": "node worker/db-check.js",
+    "db:check": "npm --prefix backend run db:check",
     "env:init": "node scripts/init-env.js",
     "build": "node scripts/build.js"
   },
