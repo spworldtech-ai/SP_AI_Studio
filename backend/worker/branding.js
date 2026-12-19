@@ -1,6 +1,17 @@
 import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
-import {rename,chmod} from 'node:fs/promises';
+import {rename,chmod,mkdtemp,rm} from 'node:fs/promises';
+import {resolve,join} from 'node:path';
+import {tmpdir} from 'node:os';
+import {stageFont} from './media-platform.js';
 const run=promisify(execFile);
 // Only the branded export gets an app-added label. TikTok gets the clean original.
-export async function brandVideo(input,output){const tmp=output+'.tmp.mp4';await run(process.env.FFMPEG_PATH||'ffmpeg',['-hide_banner','-loglevel','error','-y','-i',input,'-vf',"drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='SP WORLDTECH':fontsize=h/28:fontcolor=white:box=1:boxcolor=black@0.65:boxborderw=12:x=(w-tw)/2:y=h*0.05",'-c:v','libx264','-preset','fast','-crf','23','-c:a','aac','-movflags','+faststart',tmp],{timeout:7200000,maxBuffer:1024*1024});await chmod(tmp,0o600);await rename(tmp,output);}
+export async function brandVideo(input,output){
+ const dir=await mkdtemp(join(tmpdir(),'sp-brand-font-'));
+ const target=resolve(output),tmp=target+'.tmp.mp4';
+ try {
+ const font=await stageFont(dir,{bold:true});
+ await run(process.env.FFMPEG_PATH||'ffmpeg',['-hide_banner','-loglevel','error','-y','-i',resolve(input),'-vf',`drawtext=fontfile=${font}:text='SP WORLDTECH':fontsize=h/28:fontcolor=white:box=1:boxcolor=black@0.65:boxborderw=12:x=(w-tw)/2:y=h*0.05`,'-c:v','libx264','-preset','fast','-crf','23','-c:a','aac','-movflags','+faststart',tmp],{cwd:dir,timeout:7200000,maxBuffer:1024*1024});
+ await chmod(tmp,0o600);await rename(tmp,target);
+ }finally{await rm(dir,{recursive:true,force:true});await rm(tmp,{force:true});}
+}

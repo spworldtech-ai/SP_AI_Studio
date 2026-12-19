@@ -2,11 +2,11 @@
   "rewrites": [
     {
       "source": "/dashboard.html",
-      "destination": "https://REPLACE-WITH-BACKEND.vercel.app/api/dashboard"
+      "destination": "https://api.aistudio.spworldtech.com/api/dashboard"
     },
     {
       "source": "/api/:path*",
-      "destination": "https://REPLACE-WITH-BACKEND.vercel.app/api/:path*"
+      "destination": "https://api.aistudio.spworldtech.com/api/:path*"
     },
     {
       "source": "/terms",

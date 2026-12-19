@@ -1,0 +1,7 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile,mkdtemp,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {build} from '../../frontend/scripts/build.js';
+test('cinematic public homepage links to current OAuth and protected workspace; assets built',async()=>{const dir=await mkdtemp(join(tmpdir(),'sp-home-'));try{await build(dir);const html=await readFile(join(dir,'index.html'),'utf8');assert.match(html,/href="\/api\/auth\?action=start"/);assert.match(html,/Registration disabled/);assert.match(html,/Sample Video Concepts/);assert.match(html,/href="\/terms.html"/);assert.match(html,/href="\/privacy.html"/);assert.doesNotMatch(html,/data-action="signup"|data-platform="X"|Illustrative connection indicator/);for(const f of ['hero','faith','david','robot','python','satellite'])assert.ok((await readFile(join(dir,'assets',f+'.webp'))).length>1000);await assert.rejects(readFile(join(dir,'dashboard.html')),{code:'ENOENT'});await assert.rejects(readFile(join(dir,'.env')),{code:'ENOENT'});const cfg=JSON.parse(await readFile(new URL('../../frontend/vercel.json',import.meta.url),'utf8'));assert.equal(cfg.rewrites.find(x=>x.source==='/api/:path*').destination,'https://api.aistudio.spworldtech.com/api/:path*');assert.equal(cfg.rewrites.find(x=>x.source==='/dashboard.html').destination,'https://api.aistudio.spworldtech.com/api/dashboard');}finally{await rm(dir,{recursive:true,force:true});}});

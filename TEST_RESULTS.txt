@@ -1,4 +1,6 @@
-Frontend production build: PASS
-Automated tests: 22/22 passed (includes isolated provider mocks and real local rendering test).
-Environment key parity and shared credential consistency: PASS.
-Live provider connections, Vercel deployment and browser visual checks: not performed.
+Active backend: 23/23 tests passed (mocked Google OAuth, access control, rendering, storage, worker).
+Legacy root regression suite: 15/15 passed.
+Frontend build passed.
+Browser preview attempt blocked by environment local-network restrictions (ERR_BLOCKED_BY_ADMINISTRATOR); visual and browser interaction checks were not completed.
+No live external provider, DNS, database or production deployment verified.
+Auth/API/worker plan unchanged; private credential fields preserved, only frontend/backend origin fields changed.
