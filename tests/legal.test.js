@@ -14,7 +14,7 @@ test('public legal pages include static content and reciprocal navigation',()=>{
  const dashboard=read('frontend/admin.html');
  for(const id of ['termsUrl','privacyUrl'])assert.ok(dashboard.includes(`id="${id}" readonly`));
  for(const url of ['/terms.html','/privacy.html'])assert.ok(dashboard.includes(`href="${url}"`));
- const config=JSON.parse(read('vercel.json'));
- assert.deepEqual(config.rewrites,[{source:'/terms',destination:'/terms.html'},{source:'/privacy',destination:'/privacy.html'}]);
- assert.ok(config.crons.some(c=>c.path==='/api/daily'));
+ const config=JSON.parse(read('frontend/vercel.json'));
+ assert.deepEqual(config.rewrites.filter(r=>['/terms','/privacy'].includes(r.source)),[{source:'/terms',destination:'/terms.html'},{source:'/privacy',destination:'/privacy.html'}]);
+ assert.ok(JSON.parse(read('backend/vercel.json')).crons.some(c=>c.path==='/api/daily'));
 });

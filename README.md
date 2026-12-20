@@ -1,3 +1,5 @@
+> **Manual deployment:** Read [MANUAL_VERCEL_DEPLOYMENT.md](MANUAL_VERCEL_DEPLOYMENT.md) first. Import the same GitHub repository twice with root directories `backend` and `frontend`. Do not deploy the repository root.
+
 # Cinematic homepage integration — 19 December 2026
 
 The production homepage is `frontend/index.html`. It uses original local WebP artwork, the existing `/api/auth?action=start` Google OAuth route, separate frontend `admin.html`, `dashboard.html`, `login.html`, and `register.html` pages, plus same-origin backend API rewrites. The public gallery contains labeled illustrations, not real job records; actual video jobs, playback, account configuration and metrics remain inside the authenticated dashboard. Verified Google accounts may register as creators; only the designated email has admin access. The existing scheduler still generates its technology-category plan; the 25% preaching / 25% Bible stories / 50% other mix shown on the public page is a proposal, not a new automatic schedule. Manual gospel and Bible story creation shortcuts are available in the dashboard.

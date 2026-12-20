@@ -9,7 +9,7 @@ test('production shared backend env and Docker port agree',()=>{
  assert.equal(e.PORT,'10000'); assert.equal(e.NODE_ENV,'production');
  assert.equal(e.WORKER_GENERATE,'false'); assert.equal(e.WORKER_DAILY_SCHEDULE,'false'); assert.equal(e.AUTO_PUBLISH,'false');
  assert.match(read('../worker/server.js'),/process\.env\.PORT\|\|10000/);
- assert.match(read('../worker/Dockerfile'),/ENV NODE_ENV=production DATA_DIR=\/data PORT=10000\nEXPOSE 10000/);
+ assert.match(read('../worker/Dockerfile'),/ENV NODE_ENV=production DATA_DIR=\/data PORT=10000\r?\nEXPOSE 10000/);
 });
 test('serverless and frontend env stay separate; nested secrets excluded',()=>{
  const backend=parseEnv(read('../.env.sample')); const front=parseEnv(read('../../frontend/.env.sample'));

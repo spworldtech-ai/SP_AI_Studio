@@ -24,5 +24,22 @@
         }
       ]
     }
+  ],
+  "buildCommand": "",
+  "outputDirectory": "public",
+  "installCommand": "npm ci --no-audit --no-fund",
+  "rewrites": [
+    {
+      "source": "/api/oauth/meta",
+      "destination": "/api/oauth/social?spProvider=meta"
+    },
+    {
+      "source": "/api/oauth/tiktok",
+      "destination": "/api/oauth/social?spProvider=tiktok"
+    },
+    {
+      "source": "/api/oauth/youtube",
+      "destination": "/api/oauth/social?spProvider=youtube"
+    }
   ]
 }

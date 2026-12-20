@@ -1,3 +1,4 @@
+# Never commit private configuration or generated artifacts
 .env
 .env.*
 !.env.sample
@@ -6,13 +7,14 @@
 node_modules/
 worker-data/
 dist/
-
-# Never stage source/private configuration archives
 *.zip
 
 .env
 .env.*
 !.env.sample
+!.env.example
 node_modules/
-*.zip
 .vercel/
+worker-data/
+dist/
+*.zip
