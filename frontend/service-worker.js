@@ -1,7 +1,7 @@
 /* Network-only worker: never cache API data, private HTML, credentials or media. */
 self.addEventListener('install', event => { event.waitUntil(self.skipWaiting()); });
 self.addEventListener('activate', event => { event.waitUntil(self.clients.claim()); });
-const publicPages = new Set(['/', '/index.html', '/login.html', '/register.html', '/terms', '/terms.html', '/privacy', '/privacy.html']);
+const publicPages = new Set(['/', '/index.html', '/login.html', '/register.html', '/terms', '/terms.html', '/privacy', '/privacy.html', '/data-deletion', '/data-deletion.html']);
 self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
   if (event.request.method !== 'GET' || event.request.mode !== 'navigate' || url.origin !== self.location.origin || !publicPages.has(url.pathname) || url.search) return;

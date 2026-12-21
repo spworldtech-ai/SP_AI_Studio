@@ -1,0 +1,7 @@
+Node 22.16.0
+Frontend build: passed
+Canonical backend suite: 52 passed, 0 failed
+Real FFmpeg render and ffprobe dimensions: passed
+Mocked social uploads; no live publishing
+Static Meta HTML tag verified in source and dist
+Private environment values preserved

@@ -1,0 +1,7 @@
+Frontend build: passed (Node 22.16.0)
+Backend tests: 46 passed, 0 failed
+Root tests: 15 passed, 0 failed
+Static homepage Meta tag: verified in source and dist head
+Public deletion route: rewrite and build verified locally
+Four .env/.env.sample files: unchanged byte-for-byte
+Live Vercel, MongoDB, Google sign-in and Meta verification: not performed

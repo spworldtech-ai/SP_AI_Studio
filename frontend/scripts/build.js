@@ -4,7 +4,7 @@ import {loadEnvFile} from 'node:process';
 import {existsSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
-export const publicFiles=['install-app.css','install-app.js','service-worker.js','assets/icon-maskable-512.png','page-bootstrap.js','admin.html','admin.js','admin.css','dashboard.html','user-dashboard.js','login.html','register.html','login.js','portal.css','portal-session.js','studio.html','studio-redirect.js','global-ui.js','global-ui.css','creator.css','creator.js','admin-commerce.js','index.html','auth-ui.js','terms.html','privacy.html','style.css','legal.css','app.js','daily-ui.js','legal-links.js','client-http.js','shared/plan.js','health.json','manifest.webmanifest','assets/app-logo.png','assets/icon-512.png','assets/icon-192.png','assets/favicon.png','assets/david.webp','assets/faith.webp','assets/hero.webp','assets/python.webp','assets/robot.webp','assets/satellite.webp','assets/tile-bible.webp','assets/tile-business.webp','assets/tile-education.webp','assets/tile-gospel.webp','assets/tile-programming.webp','assets/tile-robotics.webp','assets/tile-science.webp'];
+export const publicFiles=['install-app.css','install-app.js','service-worker.js','assets/icon-maskable-512.png','page-bootstrap.js','admin.html','admin.js','admin.css','dashboard.html','user-dashboard.js','login.html','register.html','login.js','portal.css','portal-session.js','studio.html','studio-redirect.js','global-ui.js','global-ui.css','creator.css','creator.js','admin-commerce.js','index.html','auth-ui.js','terms.html','privacy.html','data-deletion.html','data-deletion.css','data-deletion.js','style.css','legal.css','app.js','daily-ui.js','legal-links.js','client-http.js','shared/plan.js','health.json','manifest.webmanifest','assets/app-logo.png','assets/icon-512.png','assets/icon-192.png','assets/favicon.png','assets/david.webp','assets/faith.webp','assets/hero.webp','assets/python.webp','assets/robot.webp','assets/satellite.webp','assets/tile-bible.webp','assets/tile-business.webp','assets/tile-education.webp','assets/tile-gospel.webp','assets/tile-programming.webp','assets/tile-robotics.webp','assets/tile-science.webp'];
 export async function build(output=join(root,'dist')){
  if(process.env.VERCEL==='1'){
   const cfg=JSON.parse(await readFile(join(root,'vercel.json'),'utf8'));
@@ -16,6 +16,9 @@ export async function build(output=join(root,'dist')){
    if(proxy.destination!==u.origin+'/api/:path*')throw Error('BACKEND_URL differs from the committed frontend/vercel.json rewrite. Run npm run configure:backend locally and commit the updated rewrite before deploying.');
   }
  }
+ const home=await readFile(join(root,'index.html'),'utf8');
+ const head=home.match(/<head\b[^>]*>[\s\S]*?<\/head>/i)?.[0]||'';
+ if(!head.includes('<meta name="facebook-domain-verification" content="g4qyiqqqeg24eejf9kbr4650whco2v" />'))throw Error('Static Meta verification tag missing from homepage head');
  await rm(output,{recursive:true,force:true});
  for(const file of publicFiles){const dest=join(output,file);await mkdir(dirname(dest),{recursive:true});await copyFile(join(root,file),dest);}
 }

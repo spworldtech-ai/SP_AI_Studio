@@ -1,5 +1,7 @@
+import {deletionRequest} from '../lib/deletion.js';
 import {EMAIL,origin,googleLoginCallback,authorized,verifiedIdentity,userSession,sign,sessionCookie,setCookie,redirect,begin,finish,googleURL,jsonFetch,form} from '../lib/auth.js';
 export default async function handler(req,res){res.setHeader('Cache-Control','no-store');const action=req.query?.action;try{
+ if(['deletion-request','deletion-admin','deletion-complete'].includes(action))return await deletionRequest(req,res);
  if(action==='session'&&req.method==='GET')return userSession(req)?res.json({email:userSession(req).email,role:userSession(req).role}):res.status(401).json({error:'Sign-in required'});
  if(action==='logout'&&req.method==='POST'){if(!userSession(req))return res.status(401).json({error:'Unauthorized'});setCookie(res,sessionCookie,'',0);return res.json({ok:true});}
  if(req.method!=='GET')return res.status(405).json({error:'Method not allowed'});
