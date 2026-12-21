@@ -1,0 +1,6 @@
+SP WORLDTECH AI Studio v6.1 — Authentication and checkout update
+Backend: 60 tests, 60 passed, 0 failed
+Worker: 20 tests, 20 passed, 0 failed
+Frontend: npm run build succeeded
+Includes mocked Google OAuth startup and callback, missing configuration diagnostics, safe canonical redirect, frontend public Paystack key validation, test/live mode mismatch rejection, and public build secret exclusion.
+Live OAuth, payment, worker and MongoDB integration not verified.

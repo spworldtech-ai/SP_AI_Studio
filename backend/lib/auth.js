@@ -1,11 +1,27 @@
 import {createHmac,randomBytes,timingSafeEqual,createHash} from 'node:crypto';
 export const EMAIL='spworldtechtechnology@gmail.com';
-if(process.env.AUTHORIZED_EMAIL&&process.env.AUTHORIZED_EMAIL.toLowerCase()!==EMAIL)throw Error('AUTHORIZED_EMAIL must match the fixed dashboard allowlist');
 export const random=()=>randomBytes(32).toString('base64url');
 export const challenge=v=>createHash('sha256').update(v).digest('base64url');
 function secret(){const s=process.env.SESSION_SECRET;if(!s||s.length<32)throw Error('SESSION_SECRET must contain at least 32 characters');return s;}
 export function origin(){const u=new URL(process.env.FRONTEND_URL);if(u.protocol!=='https:'||u.username||u.password||u.pathname!=='/'||u.search||u.hash)throw Error('FRONTEND_URL must be the production HTTPS origin');return u.origin;}
-export function googleLoginCallback(){const expected=origin()+'/api/oauth/google';if(process.env.GOOGLE_REDIRECT_URI&&process.env.GOOGLE_REDIRECT_URI!==expected)throw Error('GOOGLE_REDIRECT_URI must equal '+expected);return expected;}
+export function googleLoginCallback(){
+ const expected=origin()+'/api/oauth/google';
+ // Login always returns through the frontend reverse proxy so host-only cookies
+ // survive. A stale legacy override must never select another callback origin.
+ if(process.env.GOOGLE_REDIRECT_URI&&process.env.GOOGLE_REDIRECT_URI.trim()!==expected)console.warn('[google-auth] GOOGLE_REDIRECT_URI ignored; using canonical frontend callback');
+ return expected;
+}
+export function googleLoginConfiguration(){
+ const issues=[];let site,callback;
+ if(process.env.AUTHORIZED_EMAIL&&process.env.AUTHORIZED_EMAIL.trim().toLowerCase()!==EMAIL)issues.push('AUTHORIZED_EMAIL must match the fixed administrator allowlist');
+ try{site=origin();callback=googleLoginCallback();}catch{issues.push('FRONTEND_URL must be a valid HTTPS origin');}
+ const client=(process.env.GOOGLE_CLIENT_ID||'').trim(),clientSecret=(process.env.GOOGLE_CLIENT_SECRET||'').trim();
+ if(!client||/^['"]|['"]$/.test(client))issues.push('GOOGLE_CLIENT_ID missing or contains literal quotes');
+ if(!clientSecret||/^['"]|['"]$/.test(clientSecret))issues.push('GOOGLE_CLIENT_SECRET missing or contains literal quotes');
+ if(!process.env.SESSION_SECRET||process.env.SESSION_SECRET.length<32||!process.env.SESSION_SECRET.trim()||/^['"]|['"]$/.test(process.env.SESSION_SECRET))issues.push('SESSION_SECRET must contain at least 32 characters without literal quotes');
+ if(issues.length){const error=new Error('Google OAuth configuration invalid');error.issues=issues;throw error;}
+ return {site,callback,client,secret:clientSecret};
+}
 export function sign(payload){const data=Buffer.from(JSON.stringify(payload)).toString('base64url');return data+'.'+createHmac('sha256',secret()).update(data).digest('base64url');}
 export function verify(value,kind){try{const [data,sig,extra]=String(value||'').split('.');if(extra!==undefined||!data||!sig)return null;const expected=createHmac('sha256',secret()).update(data).digest('base64url');if(sig.length!==expected.length||!timingSafeEqual(Buffer.from(sig),Buffer.from(expected)))return null;const p=JSON.parse(Buffer.from(data,'base64url'));return p.kind===kind&&Number.isSafeInteger(p.exp)&&p.exp>Date.now()?p:null;}catch{return null;}}
 export function cookie(req,name){return String(req.headers.cookie||'').split(';').map(s=>s.trim()).find(s=>s.startsWith(name+'='))?.slice(name.length+1)||'';}

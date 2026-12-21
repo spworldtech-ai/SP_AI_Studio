@@ -1,10 +1,18 @@
-import {mkdir, copyFile, rm, readFile} from 'node:fs/promises';
+import {mkdir, copyFile, rm, readFile, writeFile} from 'node:fs/promises';
 import {resolve, dirname, join} from 'node:path';
 import {loadEnvFile} from 'node:process';
 import {existsSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 export const publicFiles=['install-app.css','install-app.js','service-worker.js','assets/icon-maskable-512.png','page-bootstrap.js','admin.html','admin.js','admin.css','dashboard.html','user-dashboard.js','login.html','register.html','login.js','portal.css','portal-session.js','studio.html','studio-redirect.js','global-ui.js','global-ui.css','creator.css','creator.js','admin-commerce.js','index.html','auth-ui.js','terms.html','privacy.html','data-deletion.html','data-deletion.css','data-deletion.js','style.css','legal.css','app.js','daily-ui.js','legal-links.js','client-http.js','shared/plan.js','health.json','manifest.webmanifest','assets/app-logo.png','assets/icon-512.png','assets/icon-192.png','assets/favicon.png','assets/david.webp','assets/faith.webp','assets/hero.webp','assets/python.webp','assets/robot.webp','assets/satellite.webp','assets/tile-bible.webp','assets/tile-business.webp','assets/tile-education.webp','assets/tile-gospel.webp','assets/tile-programming.webp','assets/tile-robotics.webp','assets/tile-science.webp'];
+export function publicPaymentConfig(env=process.env){
+ const publicKey=(env.PAYSTACK_PUBLIC_KEY||'').trim();
+ const mode=(env.PAYSTACK_MODE||'').trim();
+ if(mode&&!['test','live'].includes(mode))throw Error('Frontend PAYSTACK_MODE must be test or live');
+ if(publicKey&&!/^pk_(test|live)_[A-Za-z0-9]+$/.test(publicKey))throw Error('Frontend PAYSTACK_PUBLIC_KEY must be a public pk_ key, never a secret key');
+ if(publicKey&&mode&&!publicKey.startsWith('pk_'+mode+'_'))throw Error('Frontend Paystack public key does not match PAYSTACK_MODE');
+ return {mode:mode||(publicKey?publicKey.split('_')[1]:null),publicKey};
+}
 export async function build(output=join(root,'dist')){
  if(process.env.VERCEL==='1'){
   const cfg=JSON.parse(await readFile(join(root,'vercel.json'),'utf8'));
@@ -19,7 +27,9 @@ export async function build(output=join(root,'dist')){
  const home=await readFile(join(root,'index.html'),'utf8');
  const head=home.match(/<head\b[^>]*>[\s\S]*?<\/head>/i)?.[0]||'';
  if(!head.includes('<meta name="facebook-domain-verification" content="g4qyiqqqeg24eejf9kbr4650whco2v" />'))throw Error('Static Meta verification tag missing from homepage head');
+ const payment=publicPaymentConfig();
  await rm(output,{recursive:true,force:true});
  for(const file of publicFiles){const dest=join(output,file);await mkdir(dirname(dest),{recursive:true});await copyFile(join(root,file),dest);}
+ await writeFile(join(output,'payment-config.json'),JSON.stringify(payment)+'\n');
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){if(existsSync(join(root,'.env')))loadEnvFile(join(root,'.env'));await build();console.log('Static frontend ready in dist/; private configuration excluded.');}

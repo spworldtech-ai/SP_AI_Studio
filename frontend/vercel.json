@@ -86,6 +86,15 @@
           "value": "/"
         }
       ]
+    },
+    {
+      "source": "/payment-config.json",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
     }
   ],
   "installCommand": "npm ci --no-audit --no-fund"
