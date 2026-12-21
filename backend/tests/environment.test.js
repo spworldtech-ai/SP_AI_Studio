@@ -13,7 +13,8 @@ test('production shared backend env and Docker port agree',()=>{
 });
 test('serverless and frontend env stay separate; nested secrets excluded',()=>{
  const backend=parseEnv(read('../.env.sample')); const front=parseEnv(read('../../frontend/.env.sample'));
- assert.equal(backend.NODE_ENV,'production'); assert.equal(backend.PORT,'10000'); assert.equal(backend.AUTHORIZED_EMAIL,'spworldtechtechnology@gmail.com'); for(const k of ['MONGODB_URI','FACEBOOK_PAGE_ID','FACEBOOK_PAGE_ACCESS_TOKEN','INSTAGRAM_ACCOUNT_ID','INSTAGRAM_ACCESS_TOKEN','CONNECTION_ENCRYPTION_SECRET'])assert.ok(Object.hasOwn(backend,k));
+ assert.equal(backend.NODE_ENV,'production'); assert.equal(backend.PORT,'10000'); assert.equal(backend.AUTHORIZED_EMAIL,'spworldtechtechnology@gmail.com'); for(const k of ['MONGODB_URI','GOOGLE_REDIRECT_URI','CONNECTION_ENCRYPTION_SECRET','PERSONAL_GENERATE'])assert.ok(Object.hasOwn(backend,k));
+ for(const k of ['FACEBOOK_PAGE_ID','FACEBOOK_PAGE_ACCESS_TOKEN','INSTAGRAM_ACCOUNT_ID','INSTAGRAM_ACCESS_TOKEN','YOUTUBE_REFRESH_TOKEN','TIKTOK_REFRESH_TOKEN'])assert.ok(!Object.hasOwn(backend,k));
  assert.deepEqual(Object.keys(front).sort(),['BACKEND_URL','FRONTEND_URL','NODE_ENV']);
  for(const file of ['../.dockerignore','../.vercelignore']) assert.ok(read(file).includes('**/.env'));
 });

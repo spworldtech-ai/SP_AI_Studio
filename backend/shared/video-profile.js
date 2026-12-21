@@ -10,7 +10,7 @@ export function compatibleDestinations(input={}){
  const {duration,orientation}=videoProfile(input);
  // Intentionally conservative adapter limits, not the full limits of each service.
  // Long or nonvertical videos remain downloadable; YouTube supports regular video uploads.
- const list=['youtube'];
+ const list=orientation==='vertical'&&duration<=180?['youtube']:[];
  if(orientation==='vertical'&&duration>=15&&duration<=90)list.unshift('facebook','instagram','tiktok');
  return list;
 }

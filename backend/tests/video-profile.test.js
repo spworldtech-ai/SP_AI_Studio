@@ -11,7 +11,7 @@ import {join} from 'node:path';
 test('profile validates short and long formats and conservatively routes social destinations',()=>{
  assert.deepEqual([videoProfile({orientation:'vertical',resolution:'1080p'}).width,videoProfile({orientation:'vertical',resolution:'1080p'}).height],[1080,1920]);
  assert.equal(videoProfile({orientation:'landscape',duration:600}).format,'standard');
- assert.deepEqual(compatibleDestinations({duration:600,orientation:'landscape'}),['youtube']);
+ assert.deepEqual(compatibleDestinations({duration:600,orientation:'landscape'}),[]);
  assert.deepEqual(compatibleDestinations({duration:30}),['facebook','instagram','tiktok','youtube']);
  for(const input of [{orientation:'bad'},{resolution:'4k'},{duration:1},{duration:7201}])assert.throws(()=>videoProfile(input));
  assert.equal(validateMedia({product:'narrated',duration:300,text:'Original story',consent:true,orientation:'landscape'}).width,1280);

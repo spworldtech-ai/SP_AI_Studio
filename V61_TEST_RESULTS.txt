@@ -1,0 +1,7 @@
+SP WORLDTECH AI STUDIO — v6.1 three-project candidate
+Environment: Node.js 22.16.0, local test environment.
+Backend regression: 56 tests passed, 0 failed.
+Separate worker: 20 tests passed, 0 failed.
+Frontend: production static build succeeded.
+New worker tests cover bearer authorization, signed preview expiry, encrypted RPC, route allowlist, deployment configuration and anonymous request rejection. Existing worker tests exercise local file-mode, scheduling, storage mocks, FFmpeg rendering, dedupe and review gating.
+Not verified: actual Vercel daemon deployment, Docker build, MongoDB/GridFS integration, live payment, live OAuth, external AI or social APIs. The gateway/daemon integration needs live staging validation.

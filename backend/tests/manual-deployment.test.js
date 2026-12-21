@@ -17,10 +17,10 @@ test('Vercel backend fits 12-function limit, uses isolated static output and kee
  for(const p of ['meta','tiktok','youtube'])assert.deepEqual(b.rewrites.find(r=>r.source==='/api/oauth/'+p),{source:'/api/oauth/'+p,destination:'/api/oauth/social?spProvider='+p});
  const root=await read('../../vercel.json');assert.ok(!root.crons);assert.equal(root.buildCommand,'npm run build');
 });
-test('shared OAuth entry rejects invalid, anonymous and creator callbacks',async()=>{
+test('shared OAuth entry rejects invalid, anonymous and incomplete creator callbacks',async()=>{
  process.env.SESSION_SECRET='mock-secret-at-least-thirty-two-characters';
  const cookie=sessionCookie+'='+sign({kind:'session',email:'creator@example.com',sub:'mock',exp:Date.now()+60000});
- for(const [method,spProvider,headers,status] of [['POST','meta',{},400],['GET','unknown',{},400],['GET',['meta','youtube'],{},400],['GET','meta',{},401],['GET','youtube',{cookie},401]]){
+ for(const [method,spProvider,headers,status] of [['POST','meta',{},400],['GET','unknown',{},400],['GET',['meta','youtube'],{},400],['GET','meta',{},401],['GET','youtube',{cookie},400]]){
   const res=response();await callback({method,headers,query:{spProvider}},res);assert.equal(res.statusCode,status);assert.equal(res.headers['Cache-Control'],'no-store');
  }
 });

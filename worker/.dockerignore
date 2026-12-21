@@ -1,0 +1,17 @@
+.env
+.env.*
+worker-data/
+node_modules/
+.git/
+.vercel/
+dist/
+
+# Exclude nested private files, including worker/.env
+**/.env
+**/.env.*
+**/worker-data/
+**/*.zip
+
+public/
+api/
+tests/

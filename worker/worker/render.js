@@ -1,0 +1,28 @@
+import {execFile} from 'node:child_process';
+import {promisify} from 'node:util';
+import {mkdtemp,writeFile,rm,rename,stat} from 'node:fs/promises';
+import {join,resolve} from 'node:path';
+import {tmpdir} from 'node:os';
+const run=promisify(execFile);
+const ff=process.env.FFMPEG_PATH||'ffmpeg';
+import {stageFont,narrate} from './media-platform.js';
+import {videoProfile} from '../shared/video-profile.js';
+function wrap(s,n=30){let lines=[''];for(const word of String(s).replace(/[\r\n]+/g,' ').split(/\s+/)){if(lines.at(-1).length+word.length>n)lines.push('');lines[lines.length-1]+=(lines.at(-1)?' ':'')+word;}return lines.join('\n');}
+export async function renderVideo(brief,output,{duration=30,image,orientation='vertical',resolution='720p'}={}){
+ const {duration:seconds,width:w,height:h}=videoProfile({duration,orientation,resolution});
+ const scenes=brief.scenes;if(!Array.isArray(scenes)||!scenes.length||scenes.length>240)throw Error('Invalid scene plan');
+ const dir=await mkdtemp(join(tmpdir(),'sp-render-'));try{
+ const font=await stageFont(dir);
+ let imagePath;if(image){if(!/^data:image\/(png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(image)||image.length>1800000)throw Error('Use a PNG or JPEG under 1.3 MB');imagePath=join(dir,'image');await writeFile(imagePath,Buffer.from(image.split(',')[1],'base64'));}
+ const files=[];for(let i=0;i<scenes.length;i++){
+ const scene=scenes[i];const span=(seconds/scenes.length).toFixed(3);const prefix=join(dir,String(i));
+ await writeFile(prefix+'.title',wrap(scene.title,orientation==='landscape'?48:25));await writeFile(prefix+'.caption',wrap(scene.narration,orientation==='landscape'?68:34));
+ await narrate(scene.narration,prefix+'.wav');
+ const bg=imagePath?['-loop','1','-framerate','30','-i',imagePath]:['-f','lavfi','-i',`color=c=0x14243d:s=${w}x${h}:r=30`];
+ const filter=`scale=${w}:${h}:force_original_aspect_ratio=decrease,pad=${w}:${h}:(ow-iw)/2:(oh-ih)/2:color=0x14243d,setsar=1,drawbox=x=0:y=0:w=iw:h=ih*0.15:color=black@0.7:t=fill,drawtext=fontfile=${font}:textfile=${i}.title:expansion=none:fontsize=${Math.max(24,Math.round(w/23))}:fontcolor=white:x=(w-tw)/2:y=h*0.05,drawbox=x=0:y=ih*0.60:w=iw:h=ih*0.40:color=black@0.8:t=fill,drawtext=fontfile=${font}:textfile=${i}.caption:expansion=none:fontsize=${Math.max(20,Math.round(w/30))}:fontcolor=white:line_spacing=6:x=(w-tw)/2:y=h*0.63`;
+
+ const dest=prefix+'.mp4';await run(ff,['-hide_banner','-loglevel','error','-y',...bg,'-i',prefix+'.wav','-vf',filter,'-af','apad','-t',span,'-c:v','libx264','-threads','2','-preset','ultrafast','-crf','25','-pix_fmt','yuv420p','-c:a','aac','-ar','44100','-ac','1',dest],{cwd:dir,timeout:Math.max(120000,Number(span)*10000),maxBuffer:1024*1024});files.push(`file '${i}.mp4'`);
+ }
+ await writeFile(join(dir,'list.txt'),files.join('\n'));const target=resolve(output);await run(ff,['-hide_banner','-loglevel','error','-y','-f','concat','-safe','0','-i',join(dir,'list.txt'),'-c','copy','-movflags','+faststart',target+'.tmp.mp4'],{timeout:600000});if(!(await stat(target+'.tmp.mp4')).size)throw Error('Empty render');await rename(target+'.tmp.mp4',target);
+ }finally{await rm(dir,{recursive:true,force:true});}
+}

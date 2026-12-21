@@ -1,0 +1,16 @@
+{
+ "framework": null,
+ "buildCommand": "",
+ "outputDirectory": "public",
+ "installCommand": "npm ci --no-audit --no-fund",
+ "functions": {"api/gateway.js": {"maxDuration": 30}},
+ "rewrites": [
+  {"source":"/health","destination":"/api/gateway?route=health"},
+  {"source":"/jobs","destination":"/api/gateway?route=jobs"},
+  {"source":"/approve","destination":"/api/gateway?route=approve"},
+  {"source":"/connections","destination":"/api/gateway?route=connections"},
+  {"source":"/preview/:id","destination":"/api/gateway?route=preview&id=:id"},
+  {"source":"/service-preview/:id","destination":"/api/gateway?route=service-preview&id=:id"}
+ ],
+ "daemons":{"media-worker":{"root":".","entrypoint":"Dockerfile","command":["node","scripts/daemon.js"],"instances":{"iad1":1}}}
+}
