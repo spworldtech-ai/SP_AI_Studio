@@ -1,0 +1,8 @@
+SP WORLD TECH AI STUDIO v7.0.0
+Node.js v22.16.0
+Backend: 72 passed, 0 failed, 0 skipped
+Worker: 26 passed, 0 failed, 0 skipped
+Frontend production build: successful
+Total: 98 automated tests passed
+Tests include real local FFmpeg/eSpeak media output and mocked provider requests.
+No live payments, OAuth authorizations, hosted deployments, or production MongoDB transactions performed.

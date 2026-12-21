@@ -1,3 +1,7 @@
+# Current release: v7.2.0
+
+Read [V72_PRODUCTION_RELEASE.md](V72_PRODUCTION_RELEASE.md) for the current live configuration, launch gates, and limitations. Older upgrade documents are historical.
+
 > **Manual deployment:** Read [MANUAL_VERCEL_DEPLOYMENT.md](MANUAL_VERCEL_DEPLOYMENT.md) first. Import the same GitHub repository twice with root directories `backend` and `frontend`. Do not deploy the repository root.
 
 # Cinematic homepage integration — 19 December 2026
@@ -29,3 +33,6 @@ Backend: `npm ci`, `npm run env:sync`, `npm run env:check`, `npm test`, `npm run
 
 ## Consolidated environment configuration
 The backend `.env` and `.env.sample` contain the complete requested variable groups, including explicit Facebook and Instagram destination credentials. The API and worker use the single backend/.env locally; hosted environment variables override local files for the worker. The only configuration files are frontend/.env, frontend/.env.sample, backend/.env and backend/.env.sample. Root npm run env:init initializes both directories without overwriting existing files. Backend npm run env:sync adds only missing template settings and never regenerates credentials. `CONNECTION_ENCRYPTION_SECRET` is an alias of the existing `CONNECTION_SECRET` and must match the encryption key already used for stored accounts. The frontend has only public `NODE_ENV`, `FRONTEND_URL` and `BACKEND_URL`. The intended backend origin is now `https://api.aistudio.spworldtech.com`; verify it is attached to the backend project before deploying. This updates the local frontend environment and Vercel rewrites. The production serverless API does not listen on port 10000; the persistent worker does. Keep existing production keys on Vercel and supply the matching required worker variables to its host. Do not overwrite existing hosted credentials with blank local values or newly generated local secrets. Automatic generation and publishing are disabled pending live verification.
+
+## Latest reliability update
+See [V71_RELIABILITY_REVIEW.md](V71_RELIABILITY_REVIEW.md) for the current v7.1 behavior and verification checklist. Older release notes describe historical behavior.

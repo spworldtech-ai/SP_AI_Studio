@@ -4,12 +4,14 @@ import {loadEnvFile} from 'node:process';
 import {existsSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
-export const publicFiles=['install-app.css','install-app.js','service-worker.js','assets/icon-maskable-512.png','page-bootstrap.js','admin.html','admin.js','admin.css','dashboard.html','user-dashboard.js','login.html','register.html','login.js','portal.css','portal-session.js','studio.html','studio-redirect.js','global-ui.js','global-ui.css','creator.css','creator.js','admin-commerce.js','index.html','auth-ui.js','terms.html','privacy.html','data-deletion.html','data-deletion.css','data-deletion.js','style.css','legal.css','app.js','daily-ui.js','legal-links.js','client-http.js','shared/plan.js','health.json','manifest.webmanifest','assets/app-logo.png','assets/icon-512.png','assets/icon-192.png','assets/favicon.png','assets/david.webp','assets/faith.webp','assets/hero.webp','assets/python.webp','assets/robot.webp','assets/satellite.webp','assets/tile-bible.webp','assets/tile-business.webp','assets/tile-education.webp','assets/tile-gospel.webp','assets/tile-programming.webp','assets/tile-robotics.webp','assets/tile-science.webp'];
+export const publicFiles=['social-buttons.css','social-buttons.js','install-app.css','install-app.js','service-worker.js','assets/icon-maskable-512.png','page-bootstrap.js','admin.html','admin.js','admin.css','dashboard.html','user-dashboard.js','login.html','register.html','login.js','portal.css','portal-session.js','studio.html','studio-redirect.js','global-ui.js','global-ui.css','creator.css','creator.js','admin-commerce.js','index.html','auth-ui.js','terms.html','privacy.html','data-deletion.html','data-deletion.css','data-deletion.js','style.css','legal.css','app.js','daily-ui.js','legal-links.js','client-http.js','shared/plan.js','health.json','manifest.webmanifest','assets/app-logo.png','assets/icon-512.png','assets/icon-192.png','assets/favicon.png','assets/david.webp','assets/faith.webp','assets/hero.webp','assets/python.webp','assets/robot.webp','assets/satellite.webp','assets/tile-bible.webp','assets/tile-business.webp','assets/tile-education.webp','assets/tile-gospel.webp','assets/tile-programming.webp','assets/tile-robotics.webp','assets/tile-science.webp'];
 export function publicPaymentConfig(env=process.env){
  const publicKey=(env.PAYSTACK_PUBLIC_KEY||'').trim();
- const mode=(env.PAYSTACK_MODE||'').trim();
+ const production=env.VERCEL_ENV==='production'||(env.NODE_ENV==='production'&&!['preview','development'].includes(env.VERCEL_ENV));
+ const mode=(env.PAYSTACK_MODE||(production?'live':'')).trim().replace(/^(['"])(test|live)\1$/,'$2');
  if(mode&&!['test','live'].includes(mode))throw Error('Frontend PAYSTACK_MODE must be test or live');
  if(publicKey&&!/^pk_(test|live)_[A-Za-z0-9]+$/.test(publicKey))throw Error('Frontend PAYSTACK_PUBLIC_KEY must be a public pk_ key, never a secret key');
+ if(production&&mode!=='live')throw Error('Frontend production PAYSTACK_MODE must be live');
  if(publicKey&&mode&&!publicKey.startsWith('pk_'+mode+'_'))throw Error('Frontend Paystack public key does not match PAYSTACK_MODE');
  return {mode:mode||(publicKey?publicKey.split('_')[1]:null),publicKey};
 }

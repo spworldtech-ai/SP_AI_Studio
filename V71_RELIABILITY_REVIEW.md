@@ -1,0 +1,25 @@
+# SP WORLD TECH AI Studio 7.1.0 — reliability review
+
+This is a source-code update of the v7.0 weekly subscriptions archive. The three projects, domains, prices, plans, operator privileges, branding and scheduling rules are retained. No production service or hosted environment was changed. Do not replace real private environment files with the blank bundled templates.
+
+## Fixed issues
+
+- Personal media jobs left in rendering by an interrupted cloud daemon are marked failed on the next daemon startup after the existing exclusive worker lease is acquired. The existing transaction-based refund logic restores wallet credit or allowance to the original subscription if still present, once only. Do not run the legacy backend worker concurrently against the same database. An uncertain provider operation is not automatically retried. Keep the backend and worker payment modes identical.
+- Music video montage pads shorter uploaded audio with silence instead of cutting off the video early. Uploaded audio longer than the requested duration is trimmed. It does not generate original songs.
+- Narrated videos group all submitted lines instead of discarding extra lines. If narration is too long for the selected scene duration, the renderer reports an error; shorten the script or select a longer duration. Source images may be uploaded within the existing combined 2 MB request limit.
+- Optional AI scene illustrations are now supported for narrated, Bible, advertisement and long-form videos without uploaded images. The user must select the option. A maximum of four original still images are generated per job, using the configured Gemini image model. Existing photo-based drama requires two uploaded character images. Illustration requests use provider quota and may incur charges. Text-to-video is still a narrated illustrated production, not photorealistic animation.
+- Media previews have signed download links, including PNG, MP3 and MP4, and the creator dashboard avoids rebuilding unchanged job lists during polling. Short-lived signed links refresh periodically. Newly rendered personal MP4 exports retain the SP WORLD TECH watermark. The existing clean TikTok draft exception remains.
+- A media render no longer prevents changing operator social connections; active or pending publishing still blocks changes for account safety. For regular users, paired Facebook/Instagram writes use a database transaction. If a Meta callback returns a single Page but saving fails, a best-effort encrypted pending selection is retained for up to ten minutes, allowing the user to retry without authorizing again. This requires a working database and encryption secret. Provider authorization is never bypassed.
+- Readiness is checked before generation/checkout; optional illustrations require image model configuration. Existing prices, subscription deductions, admin bypass, Paystack mode isolation and automated publishing safeguards are unchanged.
+
+## Live verification checklist (not yet verified)
+
+1. Verify worker gateway and a recent Daemon heartbeat with the existing authorized health check. Backend and worker must use the same private token, database, encryption key and payment mode. Worker needs PERSONAL_GENERATE=true, FFmpeg and eSpeak, and valid GEMINI_API_KEY, GEMINI_MODEL and GEMINI_IMAGE_MODEL for the relevant products. Do not run the old backend/worker simultaneously against the production database.
+2. Sign in using Google; test administrator-only generation, a separate creator's subscription allowance in a sandbox environment, and access isolation. Verify Google OAuth callbacks and Meta application domain settings match the frontend origin.
+3. Generate a text response, a PNG image, an MP3 voice file, a narrated video and a music video using authorized uploaded audio. Enable optional scene illustrations only when image-provider access and costs are understood. Preview and download each result.
+4. Use the normal Meta authorization flow with an eligible linked Facebook Page and professional Instagram account. Verify both returned account IDs. YouTube and TikTok also require approved credentials and authorization. Account connection does not imply a user's independent auto-publishing is implemented. TikTok remains draft upload; operator publishing requires approval.
+5. Test payment verification and subscription refunds in sandbox; actual production merchant operation requires eligible account ownership and successful live verification. Payment webhooks and full reconciliation remain outside this update.
+
+## Test scope
+
+Node.js 22.16.0. 75 backend tests passed, 30 worker tests passed; frontend build passed. FFmpeg and eSpeak were used locally to produce playable video and audio files. Gemini, social API calls and database transactions used mock responses in relevant tests. No live secrets, provider calls, hosted Daemon or end-to-end production account testing were performed. The archive contains safe environment templates only. The source is not a guarantee of uninterrupted hosting, successful real authorization, or unlimited provider capacity.

@@ -57,7 +57,7 @@ In **Settings > Environment Variables** add variables from the matching `.env.sa
 **Shared backend and worker values (must match):**
 - `MONGODB_URI`, `MONGODB_DB=sp_ai_studio`, `STORAGE_MODE=mongodb`
 - `WORKER_TOKEN` (new high-entropy secret of at least 32 characters), `CONNECTION_ENCRYPTION_SECRET` (new high-entropy secret; existing encrypted records must be migrated or reauthorized after rotation)
-- `PAYSTACK_MODE=test` (keep both aligned; do not enable live until all commerce checks and eligible merchant account requirements are met)
+- `PAYSTACK_MODE=live` (v7.2 production requirement; keep all three projects aligned. An eligible merchant representative must configure and verify production payment credentials before accepting customers.)
 - `GEMINI_API_KEY`, `GEMINI_MODEL`, `GEMINI_IMAGE_MODEL` if a supported image model is enabled
 - YouTube/TikTok application credentials where required; leave missing providers disabled.
 

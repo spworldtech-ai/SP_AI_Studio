@@ -141,7 +141,7 @@ document.querySelector('[data-auth="google"]').href=studioURL('/api/auth?action=
 document.querySelectorAll('a[href="/dashboard.html"]').forEach(a=>a.href=studioURL('/dashboard.html'));
 document.querySelectorAll('[data-action="create"], [data-action="login"]').forEach(b=>b.onclick=signIn);
 document.querySelectorAll('[data-action="demo"]').forEach(b=>b.onclick=()=>{selectCategory('all');document.getElementById('videos').scrollIntoView({behavior:'smooth'});});
-document.querySelectorAll('[data-platform]').forEach(b=>b.onclick=()=>showDialog('Connect '+b.dataset.platform,'<p>Platform publishing is managed by the administrator. Sign in to create your own videos.</p><p><a class="btn primary" href="'+studioURL('/api/auth?action=start')+'">Continue with Google</a></p>'));
+document.querySelectorAll('[data-platform]').forEach(b=>b.onclick=()=>showDialog('Connect '+b.dataset.platform,'<p>Sign in to connect your own eligible social accounts and create content. Platform publishing requires authorized accounts and review.</p><p><a class="btn primary" href="'+studioURL('/api/auth?action=start')+'">Continue with Google</a></p>'));
 
 dialog.querySelector('.close').onclick=()=>dialog.close();dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
 const menu=document.querySelector('.menu-toggle'),nav=document.getElementById('navigation');menu.onclick=()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));};nav.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');});

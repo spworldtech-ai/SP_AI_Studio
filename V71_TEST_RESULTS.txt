@@ -1,0 +1,6 @@
+SP WORLD TECH AI Studio 7.1.0 reliability review
+Node.js 22.16.0
+Backend: 75 passed, 0 failed
+Worker: 30 passed, 0 failed
+Frontend: build passed
+Live integration not tested; mocked providers and local FFmpeg/eSpeak tests.

@@ -1,23 +1,24 @@
 import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
-import {mkdtemp,writeFile,rm,rename,stat} from 'node:fs/promises';
+import {mkdtemp,writeFile,rm,rename,stat,readFile} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
 import {tmpdir} from 'node:os';
 const run=promisify(execFile);
 const ff=process.env.FFMPEG_PATH||'ffmpeg';
 import {stageFont,narrate} from './media-platform.js';
 import {videoProfile} from '../shared/video-profile.js';
+export async function wavDuration(path){const b=await readFile(path);let rate=0,bytes=0;for(let i=12;i+8<=b.length;){const type=b.toString('ascii',i,i+4),size=b.readUInt32LE(i+4);if(type==='fmt '&&size>=16&&i+24<=b.length)rate=b.readUInt32LE(i+16);if(type==='data'){bytes=Math.min(size,b.length-i-8);break;}i+=8+size+(size%2);}if(!rate||!bytes)throw Error('Invalid narration audio');return bytes/rate;}
 function wrap(s,n=30){let lines=[''];for(const word of String(s).replace(/[\r\n]+/g,' ').split(/\s+/)){if(lines.at(-1).length+word.length>n)lines.push('');lines[lines.length-1]+=(lines.at(-1)?' ':'')+word;}return lines.join('\n');}
 export async function renderVideo(brief,output,{duration=30,image,orientation='vertical',resolution='720p'}={}){
  const {duration:seconds,width:w,height:h}=videoProfile({duration,orientation,resolution});
  const scenes=brief.scenes;if(!Array.isArray(scenes)||!scenes.length||scenes.length>240)throw Error('Invalid scene plan');
  const dir=await mkdtemp(join(tmpdir(),'sp-render-'));try{
  const font=await stageFont(dir);
- let imagePath;if(image){if(!/^data:image\/(png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(image)||image.length>1800000)throw Error('Use a PNG or JPEG under 1.3 MB');imagePath=join(dir,'image');await writeFile(imagePath,Buffer.from(image.split(',')[1],'base64'));}
+ let imagePath;if(image){if(!/^data:image\/(png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(image)||image.length>2900000)throw Error('Use a PNG or JPEG within the service upload limit');imagePath=join(dir,'image');await writeFile(imagePath,Buffer.from(image.split(',')[1],'base64'));}
  const files=[];for(let i=0;i<scenes.length;i++){
  const scene=scenes[i];const span=(seconds/scenes.length).toFixed(3);const prefix=join(dir,String(i));
  await writeFile(prefix+'.title',wrap(scene.title,orientation==='landscape'?48:25));await writeFile(prefix+'.caption',wrap(scene.narration,orientation==='landscape'?68:34));
- await narrate(scene.narration,prefix+'.wav');
+ if(scene.narration.trim()){await narrate(scene.narration,prefix+'.wav');const seconds=await wavDuration(prefix+'.wav');if(seconds>Number(span)+0.75)throw Error('Narration exceeds the selected duration; shorten the script or increase the duration');}else await run(ff,['-v','error','-y','-f','lavfi','-i','anullsrc=r=22050:cl=mono','-t','1',prefix+'.wav'],{timeout:10000});
  const bg=imagePath?['-loop','1','-framerate','30','-i',imagePath]:['-f','lavfi','-i',`color=c=0x14243d:s=${w}x${h}:r=30`];
  const filter=`scale=${w}:${h}:force_original_aspect_ratio=decrease,pad=${w}:${h}:(ow-iw)/2:(oh-ih)/2:color=0x14243d,setsar=1,drawbox=x=0:y=0:w=iw:h=ih*0.15:color=black@0.7:t=fill,drawtext=fontfile=${font}:textfile=${i}.title:expansion=none:fontsize=${Math.max(24,Math.round(w/23))}:fontcolor=white:x=(w-tw)/2:y=h*0.05,drawbox=x=0:y=ih*0.60:w=iw:h=ih*0.40:color=black@0.8:t=fill,drawtext=fontfile=${font}:textfile=${i}.caption:expansion=none:fontsize=${Math.max(20,Math.round(w/30))}:fontcolor=white:line_spacing=6:x=(w-tw)/2:y=h*0.63`;
 

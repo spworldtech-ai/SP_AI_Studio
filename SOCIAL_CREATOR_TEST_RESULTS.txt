@@ -1,0 +1,6 @@
+Node.js v22.16.0
+Backend: 65 tests, 65 pass, 0 fail
+Worker: 23 tests, 23 pass, 0 fail
+Frontend: npm run build successful
+Actual local FFmpeg render and PNG conversion exercised; provider authorization and generation calls mocked.
+Live Vercel Daemon, Google/Meta/Gemini, production MongoDB and payment integrations not tested.

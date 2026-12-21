@@ -11,3 +11,9 @@ worker-data/
 *.zip
 **/*.zip
 dist/
+
+# Automated test fixtures are source-only, never deployed
+tests/
+**/tests/
+*_TEST_RESULTS.txt
+**/*_TEST_RESULTS.txt
