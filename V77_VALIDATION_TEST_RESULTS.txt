@@ -1,0 +1,22 @@
+TAP version 13
+# Subtest: explicit scene descriptions remain ordered and preserve all twelve original inputs
+ok 1 - explicit scene descriptions remain ordered and preserve all twelve original inputs
+  ---
+  duration_ms: 3.108122
+  type: 'test'
+  ...
+# Subtest: music, image composition and narrated products accept ordered photo descriptions
+ok 2 - music, image composition and narrated products accept ordered photo descriptions
+  ---
+  duration_ms: 0.431699
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 98.920141

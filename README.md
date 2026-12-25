@@ -1,3 +1,7 @@
+# Current release: v7.6.0
+
+Read [V76_MEDIA_AND_ACCESS.md](V76_MEDIA_AND_ACCESS.md) for current pricing, trial and media changes. Use the existing frontend, backend and worker deployment settings. Older notes below are historical.
+
 # Current release: v7.2.0
 
 Read [V72_PRODUCTION_RELEASE.md](V72_PRODUCTION_RELEASE.md) for the current live configuration, launch gates, and limitations. Older upgrade documents are historical.

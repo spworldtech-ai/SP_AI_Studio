@@ -2,7 +2,7 @@
 import {createHmac,timingSafeEqual} from 'node:crypto';
 import {database,paystack,paymentKey,verifiedPayment} from './commerce.js';
 import {commerceCollection,paymentMode} from './commerce-mode.js';
-import {activeSubscription,makeSubscription} from './subscriptions.js';
+import {subscriptionIssue,subscriptionUpdate,subscriptionLabel} from './subscriptions.js';
 export function validSignature(raw,signature,key){
  if(!Buffer.isBuffer(raw)||typeof signature!=='string'||! /^[a-f0-9]{128}$/i.test(signature)||!key)return false;
  return timingSafeEqual(Buffer.from(signature,'hex'),createHmac('sha512',key).update(raw).digest());
@@ -16,7 +16,8 @@ export async function settleVerifiedPayment({db,client,p,now=new Date()}){
   if(!r.modifiedCount)return;
   const fresh=await users.findOne({_id:owner},{session:s});if(!fresh)throw Error('Payment owner unavailable');
   if(p.kind==='checkout'&&!fresh.suspended){await jobs.insertOne({_id:id,owner,price:p.usd,state:'queued',created:now,...p.media},{session:s});await ledger.insertOne({_id:id,owner,amount:0,type:'direct checkout '+(p.usd/100).toFixed(2)+' USD',created:now},{session:s});}
-  else if(p.kind==='subscribe-checkout'&&!fresh.suspended&&!activeSubscription(fresh.subscription,now)){await users.updateOne({_id:owner},{$set:{subscription:makeSubscription(p.plan,id,now)}},{session:s});await ledger.insertOne({_id:id,owner,amount:0,type:'weekly subscription '+p.plan.name+' (direct checkout)',created:now},{session:s});}
+  else if(p.kind==='social-checkout'&&!fresh.suspended&&!fresh.socialAccessPaidAt&&p.usd===5000){await users.updateOne({_id:owner},{$set:{socialAccessPaidAt:now}},{session:s});await ledger.insertOne({_id:id,owner,amount:0,type:'social account connection access (direct checkout)',created:now},{session:s});}
+  else if(p.kind==='subscribe-checkout'&&!subscriptionIssue(fresh,p.plan,now)){await users.updateOne({_id:owner},{$set:subscriptionUpdate(p.plan,id,now)},{session:s});await ledger.insertOne({_id:id,owner,amount:0,type:subscriptionLabel(p.plan)+' (direct checkout)',created:now},{session:s});}
   else{await users.updateOne({_id:owner},{$inc:{balance:p.usd}},{session:s});await ledger.insertOne({_id:id,owner,amount:p.usd,type:p.kind==='deposit'?'deposit':'payment credited to wallet instead',created:now},{session:s});}
  }));
 }

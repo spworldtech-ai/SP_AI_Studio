@@ -32,13 +32,10 @@ worker-data/
 dist/
 *.log
 
-# Private configuration
 .env
 .env.*
 !.env.sample
 !.env.example
-
-# Generated files
 node_modules/
 .vercel/
 dist/
@@ -46,3 +43,36 @@ worker-data/
 worker-data-local/
 *.log
 
+
+.env
+.env.*
+!.env.sample
+node_modules/
+.vercel/
+dist/
+worker-data/
+worker-data-local/
+*.zip
+*.log
+
+.env
+.env.*
+!.env.sample
+node_modules/
+.vercel/
+dist/
+worker-data/
+worker-data-local/
+*.zip
+*.log
+
+.env
+.env.*
+!.env.sample
+node_modules/
+.vercel/
+dist/
+worker-data/
+worker-data-local/
+*.zip
+*.log

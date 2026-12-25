@@ -1,0 +1,5 @@
+Backend: 83/83 passed
+Worker: 32/32 passed
+Frontend: production build successful
+Total: 115/115 passed
+Live external transactions: not executed

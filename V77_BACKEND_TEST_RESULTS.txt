@@ -1,0 +1,594 @@
+TAP version 13
+# [google-auth] oauth-config GOOGLE_CLIENT_ID missing or contains literal quotes GOOGLE_CLIENT_SECRET missing or contains literal quotes SESSION_SECRET must contain at least 32 characters without literal quotes
+# [google-auth] oauth-config GOOGLE_CLIENT_ID missing or contains literal quotes GOOGLE_CLIENT_SECRET missing or contains literal quotes SESSION_SECRET must contain at least 32 characters without literal quotes
+# [google-auth] GOOGLE_REDIRECT_URI ignored; using canonical frontend callback
+# Subtest: Google start diagnoses missing credentials without exposing values and returns to login in browser
+ok 1 - Google start diagnoses missing credentials without exposing values and returns to login in browser
+  ---
+  duration_ms: 2.344324
+  type: 'test'
+  ...
+# Subtest: legacy backend callback cannot break start or redirect to a different host
+ok 2 - legacy backend callback cannot break start or redirect to a different host
+  ---
+  duration_ms: 1.781989
+  type: 'test'
+  ...
+# Subtest: frontend config accepts public key only and blocks mismatched mode
+ok 3 - frontend config accepts public key only and blocks mismatched mode
+  ---
+  duration_ms: 1.029197
+  type: 'test'
+  ...
+# Subtest: build writes only allowlisted payment settings and never the backend secret
+ok 4 - build writes only allowlisted payment settings and never the backend secret
+  ---
+  duration_ms: 89.715914
+  type: 'test'
+  ...
+# [google-auth] oauth-state
+# Subtest: only the exact verified Google account qualifies for administrator access
+ok 5 - only the exact verified Google account qualifies for administrator access
+  ---
+  duration_ms: 1.446435
+  type: 'test'
+  ...
+# Subtest: signed session rejects expired, forged, wrong account and cross-site POST
+ok 6 - signed session rejects expired, forged, wrong account and cross-site POST
+  ---
+  duration_ms: 1.471142
+  type: 'test'
+  ...
+# Subtest: all private API handlers reject the former password and missing sessions
+ok 7 - all private API handlers reject the former password and missing sessions
+  ---
+  duration_ms: 1.397551
+  type: 'test'
+  ...
+# Subtest: Google OAuth start and callback enforce state and verified identity (mock Google)
+ok 8 - Google OAuth start and callback enforce state and verified identity (mock Google)
+  ---
+  duration_ms: 23.798233
+  type: 'test'
+  ...
+# Subtest: Vercel cron rejects unauthorized calls and false never contacts worker
+ok 9 - Vercel cron rejects unauthorized calls and false never contacts worker
+  ---
+  duration_ms: 1.910823
+  type: 'test'
+  ...
+# Subtest: worker scheduling disabled independently of generation and account readiness
+ok 10 - worker scheduling disabled independently of generation and account readiness
+  ---
+  duration_ms: 0.361433
+  type: 'test'
+  ...
+# Subtest: FFmpeg generates a separate branded MP4 without modifying the clean master
+ok 11 - FFmpeg generates a separate branded MP4 without modifying the clean master
+  ---
+  duration_ms: 581.080573
+  type: 'test'
+  ...
+# Subtest: creator sessions never authorize existing admin routes; POST requires same-origin
+ok 12 - creator sessions never authorize existing admin routes; POST requires same-origin
+  ---
+  duration_ms: 2.096181
+  type: 'test'
+  ...
+# Subtest: USD cents convert to integer NGN kobo and reject invalid rates
+ok 13 - USD cents convert to integer NGN kobo and reject invalid rates
+  ---
+  duration_ms: 0.423687
+  type: 'test'
+  ...
+# Subtest: payment verification binds reference, amount, currency, customer and test domain
+ok 14 - payment verification binds reference, amount, currency, customer and test domain
+  ---
+  duration_ms: 0.322935
+  type: 'test'
+  ...
+# Subtest: live keys are blocked in sandbox
+ok 15 - live keys are blocked in sandbox
+  ---
+  duration_ms: 0.594934
+  type: 'test'
+  ...
+# Subtest: media requests enforce consent, formats, duration and required source media
+ok 16 - media requests enforce consent, formats, duration and required source media
+  ---
+  duration_ms: 0.786582
+  type: 'test'
+  ...
+# Subtest: unauthenticated commerce request and cross-origin translation rejected before database access
+ok 17 - unauthenticated commerce request and cross-origin translation rejected before database access
+  ---
+  duration_ms: 3.381172
+  type: 'test'
+  ...
+# Subtest: real photo and supplied voice MP4 contains both media streams
+ok 18 - real photo and supplied voice MP4 contains both media streams
+  ---
+  duration_ms: 4356.577626
+  type: 'test'
+  ...
+# Subtest: OAuth connection storage encrypts tokens, persists rotation and disconnects
+ok 19 - OAuth connection storage encrypts tokens, persists rotation and disconnects
+  ---
+  duration_ms: 12.646355
+  type: 'test'
+  ...
+# Subtest: MongoDB connection records survive restart, encrypt secrets and preserve disconnects
+ok 20 - MongoDB connection records survive restart, encrypt secrets and preserve disconnects
+  ---
+  duration_ms: 5.315119
+  type: 'test'
+  ...
+# Subtest: day pass always costs exactly NGN 500 at checkout and uses rounded USD wallet equivalent
+ok 21 - day pass always costs exactly NGN 500 at checkout and uses rounded USD wallet equivalent
+  ---
+  duration_ms: 0.864259
+  type: 'test'
+  ...
+# Subtest: day pass lasts 24 hours, cannot be purchased again, and leaves weekly plans unchanged
+ok 22 - day pass lasts 24 hours, cannot be purchased again, and leaves weekly plans unchanged
+  ---
+  duration_ms: 0.44585
+  type: 'test'
+  ...
+# Subtest: admin can change day pass allowances or disable it but not change its fixed checkout price
+ok 23 - admin can change day pass allowances or disable it but not change its fixed checkout price
+  ---
+  duration_ms: 1.07116
+  type: 'test'
+  ...
+# Subtest: verified trial settlement activates once; duplicate notifications do not extend; another paid order credits wallet
+ok 24 - verified trial settlement activates once; duplicate notifications do not extend; another paid order credits wallet
+  ---
+  duration_ms: 1.33089
+  type: 'test'
+  ...
+# Subtest: both wallet and checkout enforce eligibility and UI shows 24-hour NGN pass
+ok 25 - both wallet and checkout enforce eligibility and UI shows 24-hour NGN pass
+  ---
+  duration_ms: 0.45237
+  type: 'test'
+  ...
+# Subtest: deletion request rejects anonymous, cross-origin, invalid method and unconfirmed requests
+ok 26 - deletion request rejects anonymous, cross-origin, invalid method and unconfirmed requests
+  ---
+  duration_ms: 2.528811
+  type: 'test'
+  ...
+# Subtest: deletion requests are deduplicated, bound to signed identity and administered only by the operator
+ok 27 - deletion requests are deduplicated, bound to signed identity and administered only by the operator
+  ---
+  duration_ms: 1.31689
+  type: 'test'
+  ...
+# Subtest: public deletion page and static Meta tag are included in canonical frontend
+ok 28 - public deletion page and static Meta tag are included in canonical frontend
+  ---
+  duration_ms: 10.132801
+  type: 'test'
+  ...
+# Subtest: frontend build contains public login and assets, separate portal shells, not private config
+ok 29 - frontend build contains public login and assets, separate portal shells, not private config
+  ---
+  duration_ms: 103.772866
+  type: 'test'
+  ...
+# Subtest: production shared backend env and Docker port agree
+ok 30 - production shared backend env and Docker port agree
+  ---
+  duration_ms: 1.312363
+  type: 'test'
+  ...
+# Subtest: serverless and frontend env stay separate; nested secrets excluded
+ok 31 - serverless and frontend env stay separate; nested secrets excluded
+  ---
+  duration_ms: 1.093534
+  type: 'test'
+  ...
+# Subtest: single backend environment with hosted overrides and no duplicate templates
+ok 32 - single backend environment with hosted overrides and no duplicate templates
+  ---
+  duration_ms: 0.773452
+  type: 'test'
+  ...
+# Subtest: free trial lasts exactly three days
+ok 33 - free trial lasts exactly three days
+  ---
+  duration_ms: 0.700823
+  type: 'test'
+  ...
+# Subtest: every product has its own free three-day trial and zero-cost entitlement
+ok 34 - every product has its own free three-day trial and zero-cost entitlement
+  ---
+  duration_ms: 1.325432
+  type: 'test'
+  ...
+# Subtest: activation and consumption are guarded by atomic conditional updates
+ok 35 - activation and consumption are guarded by atomic conditional updates
+  ---
+  duration_ms: 0.418589
+  type: 'test'
+  ...
+# Subtest: social setup shows canonical frontend callbacks without credentials
+ok 36 - social setup shows canonical frontend callbacks without credentials
+  ---
+  duration_ms: 0.577298
+  type: 'test'
+  ...
+# Subtest: each public and product demo is a real MP4 in the build manifest
+ok 37 - each public and product demo is a real MP4 in the build manifest
+  ---
+  duration_ms: 7.645076
+  type: 'test'
+  ...
+# Subtest: cinematic public homepage links to current OAuth and protected workspace; assets built
+ok 38 - cinematic public homepage links to current OAuth and protected workspace; assets built
+  ---
+  duration_ms: 107.997166
+  type: 'test'
+  ...
+# Subtest: production defaults to live and rejects stale sandbox settings
+ok 39 - production defaults to live and rejects stale sandbox settings
+  ---
+  duration_ms: 1.37688
+  type: 'test'
+  ...
+# Subtest: webhook signature verifies exact bytes, rejects reserialization and invalid input
+ok 40 - webhook signature verifies exact bytes, rejects reserialization and invalid input
+  ---
+  duration_ms: 0.912973
+  type: 'test'
+  ...
+# Subtest: webhook independently verifies payment and credits exactly once, rejects forged events
+ok 41 - webhook independently verifies payment and credits exactly once, rejects forged events
+  ---
+  duration_ms: 5.363752
+  type: 'test'
+  ...
+# Subtest: Vercel backend fits 12-function limit, uses isolated static output and keeps all callback URLs
+ok 42 - Vercel backend fits 12-function limit, uses isolated static output and keeps all callback URLs
+  ---
+  duration_ms: 9.317545
+  type: 'test'
+  ...
+# Subtest: shared OAuth entry rejects invalid, anonymous and incomplete creator callbacks
+ok 43 - shared OAuth entry rejects invalid, anonymous and incomplete creator callbacks
+  ---
+  duration_ms: 1.997452
+  type: 'test'
+  ...
+# Subtest: Vercel frontend build validates committed API proxy without mutating deployment config
+ok 44 - Vercel frontend build validates committed API proxy without mutating deployment config
+  ---
+  duration_ms: 56.148205
+  type: 'test'
+  ...
+# Subtest: daily distribution, distinct IDs and deterministic scheduling
+ok 45 - daily distribution, distinct IDs and deterministic scheduling
+  ---
+  duration_ms: 6.675029
+  type: 'test'
+  ...
+# Subtest: bad dates rejected
+ok 46 - bad dates rejected
+  ---
+  duration_ms: 1.179502
+  type: 'test'
+  ...
+# Subtest: disclosure and default private visibility
+ok 47 - disclosure and default private visibility
+  ---
+  duration_ms: 0.679952
+  type: 'test'
+  ...
+# Subtest: admin OAuth intent is signed and regular Google accounts cannot enter the admin portal
+ok 48 - admin OAuth intent is signed and regular Google accounts cannot enter the admin portal
+  ---
+  duration_ms: 23.604932
+  type: 'test'
+  ...
+# Subtest: regular creator cannot read admin data or alter pricing
+ok 49 - regular creator cannot read admin data or alter pricing
+  ---
+  duration_ms: 1.348978
+  type: 'test'
+  ...
+# Subtest: frontend portals use distinct login intents and defer privileged scripts until session verification
+ok 50 - frontend portals use distinct login intents and defer privileged scripts until session verification
+  ---
+  duration_ms: 5.926318
+  type: 'test'
+  ...
+# Subtest: all public pages use existing relative local assets in source and build
+ok 51 - all public pages use existing relative local assets in source and build
+  ---
+  duration_ms: 85.874174
+  type: 'test'
+  ...
+# Subtest: production frontend callback uses same origin and exact URI during token exchange
+ok 52 - production frontend callback uses same origin and exact URI during token exchange
+  ---
+  duration_ms: 23.459063
+  type: 'test'
+  ...
+# Subtest: brand assets are square and included in public build, admin and creator shells are public but data stays private
+ok 53 - brand assets are square and included in public build, admin and creator shells are public but data stays private
+  ---
+  duration_ms: 8.397343
+  type: 'test'
+  ...
+# Subtest: installable manifest, icons and controls are included in every frontend page and build
+ok 54 - installable manifest, icons and controls are included in every frontend page and build
+  ---
+  duration_ms: 52.189981
+  type: 'test'
+  ...
+# Subtest: install button invokes the native prompt only on a click and hides in standalone mode
+ok 55 - install button invokes the native prompt only on a click and hides in standalone mode
+  ---
+  duration_ms: 2.723905
+  type: 'test'
+  ...
+# Subtest: service worker bypasses API requests, private pages and cross-origin requests
+ok 56 - service worker bypasses API requests, private pages and cross-origin requests
+  ---
+  duration_ms: 19.916508
+  type: 'test'
+  ...
+# Subtest: real local narrated MP4 render
+ok 57 - real local narrated MP4 render
+  ---
+  duration_ms: 2159.168893
+  type: 'test'
+  ...
+# Subtest: real landscape 720p video profile has intended dimensions
+ok 58 - real landscape 720p video profile has intended dimensions
+  ---
+  duration_ms: 2234.547866
+  type: 'test'
+  ...
+# Subtest: daily schedule waits for an authorized destination and configured generation
+ok 59 - daily schedule waits for an authorized destination and configured generation
+  ---
+  duration_ms: 1.319433
+  type: 'test'
+  ...
+# Subtest: linked Meta assets use the same page token and different IDs; missing Instagram stays disconnected
+ok 60 - linked Meta assets use the same page token and different IDs; missing Instagram stays disconnected
+  ---
+  duration_ms: 0.730488
+  type: 'test'
+  ...
+# Subtest: Meta OAuth supports the configured business login and canonical frontend callback
+ok 61 - Meta OAuth supports the configured business login and canonical frontend callback
+  ---
+  duration_ms: 2.141639
+  type: 'test'
+  ...
+# Subtest: generation fails closed for unavailable worker, disabled generation, mismatched payment modes and missing image model
+ok 62 - generation fails closed for unavailable worker, disabled generation, mismatched payment modes and missing image model
+  ---
+  duration_ms: 18.438114
+  type: 'test'
+  ...
+# Subtest: text generation is a priced product and requires consent, prompt and no files
+ok 63 - text generation is a priced product and requires consent, prompt and no files
+  ---
+  duration_ms: 0.555004
+  type: 'test'
+  ...
+# Subtest: both dashboard shells include branded social controls and payment build accepts literal quotes around valid mode only
+ok 64 - both dashboard shells include branded social controls and payment build accepts literal quotes around valid mode only
+  ---
+  duration_ms: 0.564268
+  type: 'test'
+  ...
+# [social-connect] oauth-state
+# [social-connect] oauth-state
+# [social-connect] oauth-state
+# Subtest: social OAuth callbacks use official exchanges, then save credentials on authenticated worker only
+ok 65 - social OAuth callbacks use official exchanges, then save credentials on authenticated worker only
+  ---
+  duration_ms: 35.714122
+  type: 'test'
+  ...
+# Subtest: four direct API upload flows with mocked responses
+ok 66 - four direct API upload flows with mocked responses
+  ---
+  duration_ms: 38.582274
+  type: 'test'
+  ...
+# Subtest: rejects unrecognized destinations and invalid video
+ok 67 - rejects unrecognized destinations and invalid video
+  ---
+  duration_ms: 0.583868
+  type: 'test'
+  ...
+# Subtest: MongoDB adapter inserts unique records, persists approval and loads across instances (mock collection)
+ok 68 - MongoDB adapter inserts unique records, persists approval and loads across instances (mock collection)
+  ---
+  duration_ms: 3.933923
+  type: 'test'
+  ...
+# Subtest: local disk store survives reopening; migration inserts never overwrite existing jobs
+ok 69 - local disk store survives reopening; migration inserts never overwrite existing jobs
+  ---
+  duration_ms: 7.176377
+  type: 'test'
+  ...
+# Subtest: production defaults to MongoDB and rejects missing URI and file fallback
+ok 70 - production defaults to MongoDB and rejects missing URI and file fallback
+  ---
+  duration_ms: 0.695505
+  type: 'test'
+  ...
+# Subtest: every catalog product has a positive default price; explicit null disables customer access
+ok 71 - every catalog product has a positive default price; explicit null disables customer access
+  ---
+  duration_ms: 1.832144
+  type: 'test'
+  ...
+# Subtest: seven day subscription snapshot is isolated from later plan changes and expires exactly
+ok 72 - seven day subscription snapshot is isolated from later plan changes and expires exactly
+  ---
+  duration_ms: 0.235534
+  type: 'test'
+  ...
+# Subtest: admin bypass, unlimited matching plans, expiration and no video pay-per-render bypass
+ok 73 - admin bypass, unlimited matching plans, expiration and no video pay-per-render bypass
+  ---
+  duration_ms: 1.746696
+  type: 'test'
+  ...
+# Subtest: plan changes require valid positive price and bounded integer limits
+ok 74 - plan changes require valid positive price and bounded integer limits
+  ---
+  duration_ms: 0.496617
+  type: 'test'
+  ...
+# Subtest: voice and script require text only; short and long videos enforce separate duration
+ok 75 - voice and script require text only; short and long videos enforce separate duration
+  ---
+  duration_ms: 0.890909
+  type: 'test'
+  ...
+# Subtest: dashboard exposes subscription actions and admin editor
+ok 76 - dashboard exposes subscription actions and admin editor
+  ---
+  duration_ms: 0.526141
+  type: 'test'
+  ...
+# Subtest: AI prompt-to-script is explicit and restricted to narrated video products
+ok 77 - AI prompt-to-script is explicit and restricted to narrated video products
+  ---
+  duration_ms: 0.21987
+  type: 'test'
+  ...
+# [google-auth] GOOGLE_REDIRECT_URI ignored; using canonical frontend callback
+# Subtest: per-user encrypted credentials cannot be opened by a different owner or provider
+ok 78 - per-user encrypted credentials cannot be opened by a different owner or provider
+  ---
+  duration_ms: 2.278245
+  type: 'test'
+  ...
+# Subtest: sandbox and live payment data are isolated; verification is domain-bound
+ok 79 - sandbox and live payment data are isolated; verification is domain-bound
+  ---
+  duration_ms: 0.413412
+  type: 'test'
+  ...
+# Subtest: redirect configuration never uses a cross-origin override
+ok 80 - redirect configuration never uses a cross-origin override
+  ---
+  duration_ms: 0.788806
+  type: 'test'
+  ...
+# Subtest: new media products require explicit consent and a prompt
+ok 81 - new media products require explicit consent and a prompt
+  ---
+  duration_ms: 1.787612
+  type: 'test'
+  ...
+# Subtest: AI scene art is opt-in, used only for narrated products without uploaded images
+ok 82 - AI scene art is opt-in, used only for narrated products without uploaded images
+  ---
+  duration_ms: 1.353154
+  type: 'test'
+  ...
+# Subtest: user social writes can share a transaction without exposing credentials
+ok 83 - user social writes can share a transaction without exposing credentials
+  ---
+  duration_ms: 2.597043
+  type: 'test'
+  ...
+# Subtest: creator UI exposes download links and scene illustration option; admin connection can retry
+ok 84 - creator UI exposes download links and scene illustration option; admin connection can retry
+  ---
+  duration_ms: 1.747706
+  type: 'test'
+  ...
+# Subtest: all products have three real packaged MP4 demos
+ok 85 - all products have three real packaged MP4 demos
+  ---
+  duration_ms: 5.138434
+  type: 'test'
+  ...
+# Subtest: independent schedule and local template brief require no Gemini key
+ok 86 - independent schedule and local template brief require no Gemini key
+  ---
+  duration_ms: 0.764178
+  type: 'test'
+  ...
+# Subtest: YouTube report uses owner authorization and actual available dates; never invents payouts
+ok 87 - YouTube report uses owner authorization and actual available dates; never invents payouts
+  ---
+  duration_ms: 24.763322
+  type: 'test'
+  ...
+# Subtest: only admin or nonsuspended paid creators can connect social accounts
+ok 88 - only admin or nonsuspended paid creators can connect social accounts
+  ---
+  duration_ms: 0.985101
+  type: 'test'
+  ...
+# Subtest: verified social purchase grants access once; duplicate separate payment is credited to wallet
+ok 89 - verified social purchase grants access once; duplicate separate payment is credited to wallet
+  ---
+  duration_ms: 1.932244
+  type: 'test'
+  ...
+# Subtest: music can use one short audio and photo for up to ten minutes; drama has one scene per image
+ok 90 - music can use one short audio and photo for up to ten minutes; drama has one scene per image
+  ---
+  duration_ms: 0.952081
+  type: 'test'
+  ...
+# Subtest: explicit scene descriptions remain ordered and preserve all twelve original inputs
+ok 91 - explicit scene descriptions remain ordered and preserve all twelve original inputs
+  ---
+  duration_ms: 1.570301
+  type: 'test'
+  ...
+# Subtest: music, image composition and narrated products accept ordered photo descriptions
+ok 92 - music, image composition and narrated products accept ordered photo descriptions
+  ---
+  duration_ms: 0.28602
+  type: 'test'
+  ...
+# Subtest: profile validates short and long formats and conservatively routes social destinations
+ok 93 - profile validates short and long formats and conservatively routes social destinations
+  ---
+  duration_ms: 1.697481
+  type: 'test'
+  ...
+# Subtest: privacy choices and false audience override work; invalid visibility fails closed
+ok 94 - privacy choices and false audience override work; invalid visibility fails closed
+  ---
+  duration_ms: 0.508825
+  type: 'test'
+  ...
+# Subtest: built homepage retains static Meta verification in head and public deletion route
+ok 95 - built homepage retains static Meta verification in head and public deletion route
+  ---
+  duration_ms: 77.177482
+  type: 'test'
+  ...
+# Subtest: worker auth, dedupe and approval gate without external requests
+ok 96 - worker auth, dedupe and approval gate without external requests
+  ---
+  duration_ms: 399.016641
+  type: 'test'
+  ...
+1..96
+# tests 96
+# suites 0
+# pass 96
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 13030.546246

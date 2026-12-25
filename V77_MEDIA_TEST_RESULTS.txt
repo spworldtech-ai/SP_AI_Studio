@@ -1,0 +1,16 @@
+TAP version 13
+# Subtest: local image contact sheet and music montage preserve ordered photos with individual captions
+ok 1 - local image contact sheet and music montage preserve ordered photos with individual captions
+  ---
+  duration_ms: 5298.810265
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5453.475127

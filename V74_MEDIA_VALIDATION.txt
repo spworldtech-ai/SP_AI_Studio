@@ -1,0 +1,16 @@
+advert.mp4: 6.67s, h264, aac, 532868 bytes
+bible.mp4: 7.20s, h264, aac, 529942 bytes
+david.mp4: 7.40s, h264, aac, 555388 bytes
+drama.mp4: 5.87s, h264, aac, 441360 bytes
+faith.mp4: 5.73s, h264, aac, 428033 bytes
+image.mp4: 6.00s, h264, aac, 455444 bytes
+long.mp4: 7.40s, h264, aac, 535649 bytes
+music.mp4: 5.93s, h264, aac, 429512 bytes
+narrated.mp4: 6.73s, h264, aac, 486966 bytes
+photo-voice.mp4: 6.13s, h264, aac, 475371 bytes
+python.mp4: 7.80s, h264, aac, 586154 bytes
+robot.mp4: 7.73s, h264, aac, 606757 bytes
+satellite.mp4: 7.73s, h264, aac, 628157 bytes
+script.mp4: 7.40s, h264, aac, 536036 bytes
+text.mp4: 6.33s, h264, aac, 495374 bytes
+voice.mp4: 6.80s, h264, aac, 494352 bytes

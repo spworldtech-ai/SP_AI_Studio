@@ -1,0 +1,15 @@
+# SP WorldTech AI Studio v7.6.0 — media and paid access
+
+## Current policy
+- New product trials last 72 hours from activation, with unlimited generation requests (subject to available compute and provider quotas). One trial per eligible product per account; prior trials retain their existing expiry and remaining allowance. No automatic renewal.
+- Short Video Weekly: $10 per 7 days (15–90 seconds); includes short music, drama and other video products. Long Video Weekly: $20 per 7 days (91–600 seconds, including long music/drama/photo-voice). The existing membership system allows one active plan at a time and manual renewal. Plans have no generation count cap; existing subscriptions keep their original entitlements until expiry. Previous plans and paid introductory pass are retired for new purchases. Non-video products retain their existing individual prices. The administrator can edit plans in the existing plan editor. Video creation requires a matching paid plan or active product trial; direct per-video checkout is not offered for new orders.
+- Social account connection: $50 USD one-time for all four supported services on one creator account, separate from video plan/trial, paid via service wallet or Paystack. The backend checks entitlement on OAuth start, callback and Meta page selection. Existing linked accounts are not automatically disconnected. The verified designated admin remains exempt from platform service charges. Payment provider costs and eligibility requirements still apply.
+- Wallet and payment settlement remain separated by test/live mode. Duplicate verification is idempotent. An additional verified social connection payment after the entitlement is already granted is credited to the wallet instead.
+
+## Media
+- Music: upload an authorized MP3/WAV short recording and 1–4 PNG/JPEG images; the renderer repeats the recording to fill the selected duration and exports a playable branded MP4. This is an illustrated audio montage, not original AI song composition or voice cloning.
+- Drama: upload 2–4 PNG/JPEG photos, one script/narration line for each photo in selected order, minimum 15 seconds per scene. Each photo becomes a separate narrated scene. Text is read by the existing local speech engine. The upload cap remains 2 MB total; duration up to 600 seconds. No automatic lip synchronization or 3D animation.
+- Existing playable product galleries, revenue dashboard, user authentication and provider connections remain. Creator-side social publishing is not newly implemented by this release. TikTok remains draft-only where applicable. No X/Twitter integration added.
+
+## Deployment
+No new required environment variables. Existing .env.sample keys and defaults are preserved; comments explain this release. Private .env files are not present in this archive; keep real hosted settings, keys and database unchanged. Deploy frontend, backend and worker together using the existing instructions. Do not expose secrets, and verify live payments, OAuth approvals and rendering after deployment with authorized accounts. This release was tested locally; no live payment, OAuth, deployment or GitHub push was performed.

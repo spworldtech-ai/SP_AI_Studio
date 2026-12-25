@@ -1,0 +1,5 @@
+
+> sp-worldtech-studio-frontend@7.6.0 build
+> node scripts/build.js
+
+Static frontend ready in dist/; private configuration excluded.
