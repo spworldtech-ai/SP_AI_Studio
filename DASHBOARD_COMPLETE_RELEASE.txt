@@ -1,0 +1,3 @@
+Dashboard upgrade merged into complete Dec30 release.
+Node.js 22.16.0: workspace tests, production automation and environment tests run; frontend build and local production configuration check passed.
+Private environment files preserved byte-for-byte. Live browser, full suite and actual GPU/publishing not verified in this packaging turn.

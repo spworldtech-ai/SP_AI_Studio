@@ -18,10 +18,23 @@ export function updateCreatorStatus(state){
  set('ws-creator-duration',g?.video&&g.videoMaxSeconds?`${g.videoMaxSeconds} seconds`:'—');
  set('ws-creator-detail',g?.video?`Generation worker ready · ${g.videoProvider||'configured model'}. Availability can change with capacity.`:g?.videoIssue||g?.reason||'A verified AI video model is not available. No placeholder video will be generated.');
 }
+// One route per workspace view. Hashes remain shareable and browser history works.
+export const workspaceRoutes={creator:{overview:'Overview',products:'Products & pricing',subscriptions:'Plans & free trial','revenue-dashboard':'Social media revenue',create:'Create project',connections:'Social accounts',wallet:'Wallet',jobs:'My projects',transactions:'Transaction history'},admin:{dashboard:'Admin overview','commercial-admin':'Products & users',create:'AI video studio',automation:'Jobs & publishing',social:'Social accounts',metrics:'Analytics','revenue-dashboard':'Social revenue',settings:'API management'}};
+export function resolveWorkspaceRoute(hash,admin=false){const routes=workspaceRoutes[admin?'admin':'creator'];const key=String(hash||'').replace(/^#/,'');return Object.hasOwn(routes,key)?key:admin?'dashboard':'overview';}
 export function initWorkspace(){
- const links=[...document.querySelectorAll('#sidebar nav a[href^="#"],.creator-nav a[href^="#"]')];
- const sync=()=>{const hash=location.hash|| (document.body.classList.contains('admin-portal')?'#dashboard':'#overview');let matched=false;for(const a of links){const active=!matched&&a.getAttribute('href')===hash&&!a.dataset.topic; if(active){matched=true;a.setAttribute('aria-current','location');}else a.removeAttribute('aria-current');}};
- addEventListener('hashchange',sync);sync();
+ const admin=document.body.classList.contains('admin-portal');const routes=workspaceRoutes[admin?'admin':'creator'];
+ const links=[...document.querySelectorAll('#sidebar nav a[href^="#"],.creator-nav a[href^="#"],.bottom a[href^="#"]')];
+ const panels=[...document.querySelectorAll('#portal-app [data-view]')];
+ const menu=$('creator-menu');const creatorNav=$('creator-navigation');
+ const closeMenu=()=>{creatorNav?.classList.remove('open');menu?.setAttribute('aria-expanded','false');};
+ const sync=()=>{const route=resolveWorkspaceRoute(location.hash,admin);for(const panel of panels){panel.dataset.workspaceHidden=String(!panel.dataset.view.split(' ').includes(route));}for(const a of links){if(a.getAttribute('href')==='#'+route&&!a.dataset.topic)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');}set('workspace-page-title',routes[route]);closeMenu();};
+ const navigate=()=>{sync();window.scrollTo({top:0,behavior:'instant'});};
+ addEventListener('hashchange',navigate);addEventListener('popstate',navigate);sync();
+ // Handle anchor clicks before native anchor scrolling, without replacing the page.
+ $('portal-app')?.addEventListener('click',event=>{const a=event.target.closest('a[href^="#"]');if(!a||event.defaultPrevented||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||event.button!==0)return;const hash=a.getAttribute('href');if(!Object.hasOwn(routes,hash.slice(1)))return;event.preventDefault();if(location.hash!==hash)history.pushState(null,'',hash);navigate();});
+ // Legal references open separately, so users keep their workspace and unsaved form.
+ for(const a of document.querySelectorAll('#portal-app a[href="/terms.html"],#portal-app a[href="/privacy.html"],#portal-app a[href="/data-deletion"]')){a.target='_blank';a.rel='noopener noreferrer';}
+ menu?.addEventListener('click',()=>{const open=creatorNav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));});
  $('workspace-refresh')?.addEventListener('click',()=>$('refreshJobs')?.click());
- const menu=$('menu');const sidebar=$('sidebar');if(menu&&sidebar){menu.setAttribute('aria-controls','sidebar');const observer=new MutationObserver(()=>menu.setAttribute('aria-expanded',String(sidebar.classList.contains('open'))));observer.observe(sidebar,{attributes:true,attributeFilter:['class']});menu.setAttribute('aria-expanded','false');}
+ const adminMenu=$('menu'),sidebar=$('sidebar');if(adminMenu&&sidebar){adminMenu.setAttribute('aria-controls','sidebar');const observer=new MutationObserver(()=>adminMenu.setAttribute('aria-expanded',String(sidebar.classList.contains('open'))));observer.observe(sidebar,{attributes:true,attributeFilter:['class']});adminMenu.setAttribute('aria-expanded','false');}
 }

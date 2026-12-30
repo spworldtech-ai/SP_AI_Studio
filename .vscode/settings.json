@@ -1,4 +1,3 @@
 {
-    "iis.configDir": "",
-    "python.terminal.useEnvFile": true
+    "iis.configDir": ""
 }
