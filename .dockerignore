@@ -5,3 +5,12 @@ node_modules/
 .git/
 .vercel/
 dist/
+
+**/.env
+**/.env.*
+**/node_modules
+**/worker-data*
+**/__pycache__
+**/*.zip
+**/.git
+**/.vercel

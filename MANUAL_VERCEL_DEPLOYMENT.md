@@ -1,3 +1,5 @@
+> Historical guide — for current automation settings and GPU deployment, follow [AUTOMATION_ENABLED.md](AUTOMATION_ENABLED.md) and [GPU_PRODUCTION_SETUP.md](GPU_PRODUCTION_SETUP.md). Earlier disabled settings are not current production defaults.
+
 # Manual GitHub → Vercel deployment
 
 This is the full corrected project. Use the Vercel website, not Vercel CLI deployment commands. Keep the archive private: actual `.env` files are retained. Rotate previously exposed credentials before using them. Payment remains sandbox-only.

@@ -4,6 +4,7 @@ setGoogleLinks();let user;
 try{user=await session();}catch(e){setStatus(e.message);}
 if(user?.role==='admin'){
  revealApp();
+ const workspace=await import('./workspace-status.js');workspace.initWorkspace();
  mountRevenue();
  document.getElementById('signout').onclick=async()=>{try{const r=await fetch('/api/auth?action=logout',{method:'POST'});if(!r.ok)throw Error();}catch{alert('Sign out failed. Please retry.');return;}localStorage.removeItem('sp-drafts');sessionStorage.removeItem('sp-video-operation');location.replace('/admin.html');};
  const load=src=>new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=src;s.onload=resolve;s.onerror=reject;document.body.append(s);});

@@ -1,0 +1,177 @@
+GPU production configuration upgrade — sandbox test record
+27 focused Node tests passed. Actual GPU inference not tested. Docker engine and NVIDIA GPU unavailable in sandbox.
+Python syntax, Compose YAML, synchronized adapters, installer preview, frontend build, sample credential checks and synthetic motion validator passed.
+No live social publishing, payment, credentials or server connectivity checks performed.
+
+TAP version 13
+# Subtest: production shared backend env and Docker port agree
+ok 1 - production shared backend env and Docker port agree
+  ---
+  duration_ms: 1.984222
+  type: 'test'
+  ...
+# Subtest: serverless and frontend env stay separate; nested secrets excluded
+ok 2 - serverless and frontend env stay separate; nested secrets excluded
+  ---
+  duration_ms: 2.268098
+  type: 'test'
+  ...
+# Subtest: single backend environment with hosted overrides and no duplicate templates
+ok 3 - single backend environment with hosted overrides and no duplicate templates
+  ---
+  duration_ms: 1.809319
+  type: 'test'
+  ...
+# Subtest: free trial lasts exactly three days
+ok 4 - free trial lasts exactly three days
+  ---
+  duration_ms: 1.054524
+  type: 'test'
+  ...
+# Subtest: one account trial covers every product with exact expiry and no charge
+ok 5 - one account trial covers every product with exact expiry and no charge
+  ---
+  duration_ms: 1.891783
+  type: 'test'
+  ...
+# Subtest: legacy trial uses earliest activation across products and cannot restart
+ok 6 - legacy trial uses earliest activation across products and cannot restart
+  ---
+  duration_ms: 0.276265
+  type: 'test'
+  ...
+# Subtest: activation uses atomic account-level guard and generation checks server-side status
+ok 7 - activation uses atomic account-level guard and generation checks server-side status
+  ---
+  duration_ms: 0.713102
+  type: 'test'
+  ...
+# Subtest: social setup shows canonical frontend callbacks without credentials
+ok 8 - social setup shows canonical frontend callbacks without credentials
+  ---
+  duration_ms: 1.028656
+  type: 'test'
+  ...
+# Subtest: public gallery excludes legacy demos
+ok 9 - public gallery excludes legacy demos
+  ---
+  duration_ms: 0.332619
+  type: 'test'
+  ...
+# Subtest: local router detects only configured installed modes and preserves preference
+ok 10 - local router detects only configured installed modes and preserves preference
+  ---
+  duration_ms: 20.605359
+  type: 'test'
+  ...
+# Subtest: every catalog product has a positive default price; explicit null disables customer access
+ok 11 - every catalog product has a positive default price; explicit null disables customer access
+  ---
+  duration_ms: 2.058233
+  type: 'test'
+  ...
+# Subtest: seven day subscription snapshot is isolated from later plan changes and expires exactly
+ok 12 - seven day subscription snapshot is isolated from later plan changes and expires exactly
+  ---
+  duration_ms: 1.734707
+  type: 'test'
+  ...
+# Subtest: admin bypass, unlimited matching plans, expiration and no video pay-per-render bypass
+ok 13 - admin bypass, unlimited matching plans, expiration and no video pay-per-render bypass
+  ---
+  duration_ms: 1.037499
+  type: 'test'
+  ...
+# Subtest: plan changes require valid positive price and bounded integer limits
+ok 14 - plan changes require valid positive price and bounded integer limits
+  ---
+  duration_ms: 0.631379
+  type: 'test'
+  ...
+# Subtest: voice and script require text only; short and long videos enforce separate duration
+ok 15 - voice and script require text only; short and long videos enforce separate duration
+  ---
+  duration_ms: 1.43107
+  type: 'test'
+  ...
+# Subtest: dashboard exposes subscription actions and admin editor
+ok 16 - dashboard exposes subscription actions and admin editor
+  ---
+  duration_ms: 0.836847
+  type: 'test'
+  ...
+# Subtest: AI prompt-to-script is explicit and restricted to narrated video products
+ok 17 - AI prompt-to-script is explicit and restricted to narrated video products
+  ---
+  duration_ms: 0.311598
+  type: 'test'
+  ...
+# Subtest: gateway checks exact bearer and known methods
+ok 18 - gateway checks exact bearer and known methods
+  ---
+  duration_ms: 1.35059
+  type: 'test'
+  ...
+# Subtest: signed previews expire and are scoped to media id
+ok 19 - signed previews expire and are scoped to media id
+  ---
+  duration_ms: 1.696099
+  type: 'test'
+  ...
+# Subtest: RPC encrypts operator credentials and rejects tampering
+ok 20 - RPC encrypts operator credentials and rejects tampering
+  ---
+  duration_ms: 4.104278
+  type: 'test'
+  ...
+# Subtest: Vercel worker has gateway only; GPU daemon runs remotely
+ok 21 - Vercel worker has gateway only; GPU daemon runs remotely
+  ---
+  duration_ms: 1.589779
+  type: 'test'
+  ...
+# Subtest: gateway rejects anonymous requests and unsigned previews before database access
+ok 22 - gateway rejects anonymous requests and unsigned previews before database access
+  ---
+  duration_ms: 0.708515
+  type: 'test'
+  ...
+# Subtest: duplicate video fingerprint cannot be assigned to another job
+ok 23 - duplicate video fingerprint cannot be assigned to another job
+  ---
+  duration_ms: 2.390212
+  type: 'test'
+  ...
+# Subtest: GPU deployment supplies Python, CUDA wheel, persistent storage, and a single remote daemon
+ok 24 - GPU deployment supplies Python, CUDA wheel, persistent storage, and a single remote daemon
+  ---
+  duration_ms: 1.328587
+  type: 'test'
+  ...
+# Subtest: production model readiness fails closed without matching per-mode smoke receipt
+ok 25 - production model readiness fails closed without matching per-mode smoke receipt
+  ---
+  duration_ms: 6.623664
+  type: 'test'
+  ...
+# Subtest: worker sample has no secrets, GPU-specific paths and safe automation defaults
+ok 26 - worker sample has no secrets, GPU-specific paths and safe automation defaults
+  ---
+  duration_ms: 0.809356
+  type: 'test'
+  ...
+# Subtest: local router detects only configured installed modes and preserves preference
+ok 27 - local router detects only configured installed modes and preserves preference
+  ---
+  duration_ms: 12.971383
+  type: 'test'
+  ...
+1..27
+# tests 27
+# suites 0
+# pass 27
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 360.022026

@@ -1,3 +1,5 @@
+> Historical guide — for current automation settings and GPU deployment, follow [AUTOMATION_ENABLED.md](AUTOMATION_ENABLED.md) and [GPU_PRODUCTION_SETUP.md](GPU_PRODUCTION_SETUP.md). Earlier disabled settings are not current production defaults.
+
 # SP WORLDTECH AI Studio 7.5.0 — Seven-day trials, playable product galleries and initial revenue integration
 
 ## Implemented

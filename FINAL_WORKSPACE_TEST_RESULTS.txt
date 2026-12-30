@@ -1,0 +1,291 @@
+Core tests:
+TAP version 13
+# Subtest: Vercel cron rejects unauthorized calls and false never contacts worker
+ok 1 - Vercel cron rejects unauthorized calls and false never contacts worker
+  ---
+  duration_ms: 2.374468
+  type: 'test'
+  ...
+# Subtest: worker scheduling disabled independently of generation and account readiness
+ok 2 - worker scheduling disabled independently of generation and account readiness
+  ---
+  duration_ms: 0.447022
+  type: 'test'
+  ...
+# Subtest: worker-owned production schedule prevents duplicate backend cron enqueue
+ok 3 - worker-owned production schedule prevents duplicate backend cron enqueue
+  ---
+  duration_ms: 1.366513
+  type: 'test'
+  ...
+# Subtest: day pass always costs exactly NGN 500 at checkout and uses rounded USD wallet equivalent
+ok 4 - day pass always costs exactly NGN 500 at checkout and uses rounded USD wallet equivalent
+  ---
+  duration_ms: 2.483022
+  type: 'test'
+  ...
+# Subtest: day pass lasts 24 hours, cannot be purchased again, and leaves weekly plans unchanged
+ok 5 - day pass lasts 24 hours, cannot be purchased again, and leaves weekly plans unchanged
+  ---
+  duration_ms: 0.624048
+  type: 'test'
+  ...
+# Subtest: admin can change day pass allowances or disable it but not change its fixed checkout price
+ok 6 - admin can change day pass allowances or disable it but not change its fixed checkout price
+  ---
+  duration_ms: 0.562716
+  type: 'test'
+  ...
+# Subtest: verified trial settlement activates once; duplicate notifications do not extend; another paid order credits wallet
+ok 7 - verified trial settlement activates once; duplicate notifications do not extend; another paid order credits wallet
+  ---
+  duration_ms: 3.331316
+  type: 'test'
+  ...
+# Subtest: both wallet and checkout enforce eligibility and UI shows 24-hour NGN pass
+ok 8 - both wallet and checkout enforce eligibility and UI shows 24-hour NGN pass
+  ---
+  duration_ms: 0.709566
+  type: 'test'
+  ...
+# Subtest: local router detects only configured installed modes and preserves preference
+ok 9 - local router detects only configured installed modes and preserves preference
+  ---
+  duration_ms: 13.584252
+  type: 'test'
+  ...
+# Subtest: backend and GPU worker production templates have all automation enabled; private configs agree when present
+ok 10 - backend and GPU worker production templates have all automation enabled; private configs agree when present
+  ---
+  duration_ms: 3.965448
+  type: 'test'
+  ...
+# Subtest: worker schedules at configured UTC hour with authorized account; does not schedule without one
+ok 11 - worker schedules at configured UTC hour with authorized account; does not schedule without one
+  ---
+  duration_ms: 1.414365
+  type: 'test'
+  ...
+# Subtest: GPU Compose loads worker env and does not override automation flags
+ok 12 - GPU Compose loads worker env and does not override automation flags
+  ---
+  duration_ms: 0.999401
+  type: 'test'
+  ...
+# Subtest: both upgraded dashboards retain existing authentication shell and action controls
+ok 13 - both upgraded dashboards retain existing authentication shell and action controls
+  ---
+  duration_ms: 6.045124
+  type: 'test'
+  ...
+# Subtest: status is derived from actual worker/creator results and served in the static build
+ok 14 - status is derived from actual worker/creator results and served in the static build
+  ---
+  duration_ms: 1.900085
+  type: 'test'
+  ...
+# Subtest: all requested automation switches are enabled in backend and worker samples
+ok 15 - all requested automation switches are enabled in backend and worker samples
+  ---
+  duration_ms: 0.878761
+  type: 'test'
+  ...
+# Subtest: status renderer distinguishes enabled automation from a missing model and handles unavailable worker
+ok 16 - status renderer distinguishes enabled automation from a missing model and handles unavailable worker
+  ---
+  duration_ms: 11.954889
+  type: 'test'
+  ...
+# Subtest: duplicate video fingerprint cannot be assigned to another job
+ok 17 - duplicate video fingerprint cannot be assigned to another job
+  ---
+  duration_ms: 2.187738
+  type: 'test'
+  ...
+# Subtest: GPU deployment supplies Python, CUDA wheel, persistent storage, and a single remote daemon
+ok 18 - GPU deployment supplies Python, CUDA wheel, persistent storage, and a single remote daemon
+  ---
+  duration_ms: 1.55042
+  type: 'test'
+  ...
+# Subtest: production model readiness fails closed without matching per-mode smoke receipt
+ok 19 - production model readiness fails closed without matching per-mode smoke receipt
+  ---
+  duration_ms: 3.446869
+  type: 'test'
+  ...
+# Subtest: worker sample has no secrets, GPU-specific paths and enabled automation defaults
+ok 20 - worker sample has no secrets, GPU-specific paths and enabled automation defaults
+  ---
+  duration_ms: 0.814604
+  type: 'test'
+  ...
+# Subtest: local router detects only configured installed modes and preserves preference
+ok 21 - local router detects only configured installed modes and preserves preference
+  ---
+  duration_ms: 9.437923
+  type: 'test'
+  ...
+1..21
+# tests 21
+# suites 0
+# pass 21
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 345.563143
+Static/release checks:
+TAP version 13
+# Subtest: FFmpeg generates a separate branded MP4 without modifying the clean master
+ok 1 - FFmpeg generates a separate branded MP4 without modifying the clean master
+  ---
+  duration_ms: 829.819713
+  type: 'test'
+  ...
+# Subtest: frontend build contains public login and assets, separate portal shells, not private config
+ok 2 - frontend build contains public login and assets, separate portal shells, not private config
+  ---
+  duration_ms: 226.659639
+  type: 'test'
+  ...
+# Subtest: cinematic public homepage links to current OAuth and protected workspace; assets built
+ok 3 - cinematic public homepage links to current OAuth and protected workspace; assets built
+  ---
+  duration_ms: 141.311909
+  type: 'test'
+  ...
+# Subtest: production settings enable generation and reviewed publication without authorizing paid inference
+ok 4 - production settings enable generation and reviewed publication without authorizing paid inference
+  ---
+  duration_ms: 8.500627
+  type: 'test'
+  ...
+# Subtest: configuration repairs duplicate modes and preserves unrelated secret values without exposing them
+ok 5 - configuration repairs duplicate modes and preserves unrelated secret values without exposing them
+  ---
+  duration_ms: 5.984485
+  type: 'test'
+  ...
+# Subtest: Vercel backend fits 12-function limit, uses isolated static output and keeps all callback URLs
+ok 6 - Vercel backend fits 12-function limit, uses isolated static output and keeps all callback URLs
+  ---
+  duration_ms: 23.123645
+  type: 'test'
+  ...
+# Subtest: shared OAuth entry rejects invalid, anonymous and incomplete creator callbacks
+ok 7 - shared OAuth entry rejects invalid, anonymous and incomplete creator callbacks
+  ---
+  duration_ms: 2.324731
+  type: 'test'
+  ...
+# Subtest: Vercel frontend build validates committed API proxy without mutating deployment config
+ok 8 - Vercel frontend build validates committed API proxy without mutating deployment config
+  ---
+  duration_ms: 87.398976
+  type: 'test'
+  ...
+# Subtest: all public pages use existing relative local assets in source and build
+ok 9 - all public pages use existing relative local assets in source and build
+  ---
+  duration_ms: 117.316674
+  type: 'test'
+  ...
+# Subtest: installable manifest, icons and controls are included in every frontend page and build
+ok 10 - installable manifest, icons and controls are included in every frontend page and build
+  ---
+  duration_ms: 64.670398
+  type: 'test'
+  ...
+# Subtest: install button invokes the native prompt only on a click and hides in standalone mode
+ok 11 - install button invokes the native prompt only on a click and hides in standalone mode
+  ---
+  duration_ms: 3.962973
+  type: 'test'
+  ...
+# Subtest: service worker bypasses API requests, private pages and cross-origin requests
+ok 12 - service worker bypasses API requests, private pages and cross-origin requests
+  ---
+  duration_ms: 33.778241
+  type: 'test'
+  ...
+# Subtest: only admin or nonsuspended paid creators can connect social accounts
+ok 13 - only admin or nonsuspended paid creators can connect social accounts
+  ---
+  duration_ms: 2.251917
+  type: 'test'
+  ...
+# Subtest: verified social purchase grants access once; duplicate separate payment is credited to wallet
+ok 14 - verified social purchase grants access once; duplicate separate payment is credited to wallet
+  ---
+  duration_ms: 2.939371
+  type: 'test'
+  ...
+# Subtest: music can use one short audio and photo for up to ten minutes; drama has one scene per image
+ok 15 - music can use one short audio and photo for up to ten minutes; drama has one scene per image
+  ---
+  duration_ms: 1.083171
+  type: 'test'
+  ...
+1..15
+# tests 15
+# suites 0
+# pass 15
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1007.310054
+Production configuration check (names only):
+PASS backend production payment mode
+PASS backend production NODE_ENV
+PASS frontend production payment mode
+PASS frontend production NODE_ENV
+PASS worker production payment mode
+PASS worker production NODE_ENV
+PASS backend MONGODB_URI
+PASS backend GOOGLE_CLIENT_ID
+PASS backend GOOGLE_CLIENT_SECRET
+PASS backend SESSION_SECRET
+PASS backend WORKER_TOKEN
+PASS backend CONNECTION_ENCRYPTION_SECRET
+PASS backend META_APP_ID
+PASS backend META_APP_SECRET
+PASS backend YOUTUBE_CLIENT_ID
+PASS backend YOUTUBE_CLIENT_SECRET
+PASS backend TIKTOK_CLIENT_KEY
+PASS backend TIKTOK_CLIENT_SECRET
+PASS backend CRON_SECRET
+PASS backend PAYSTACK_SECRET_KEY
+PASS backend PAYSTACK_PUBLIC_KEY
+PASS worker MONGODB_URI
+PASS worker GEMINI_API_KEY
+PASS worker GEMINI_MODEL
+PASS worker GEMINI_IMAGE_MODEL
+PASS worker WORKER_TOKEN
+PASS worker CONNECTION_ENCRYPTION_SECRET
+PASS worker YOUTUBE_CLIENT_ID
+PASS worker YOUTUBE_CLIENT_SECRET
+PASS worker TIKTOK_CLIENT_KEY
+PASS worker TIKTOK_CLIENT_SECRET
+PASS frontend PAYSTACK_PUBLIC_KEY
+PASS backend/worker match MONGODB_URI
+PASS backend/worker match MONGODB_DB
+PASS backend/worker match WORKER_TOKEN
+PASS backend/worker match CONNECTION_ENCRYPTION_SECRET
+PASS backend/worker match YOUTUBE_CLIENT_ID
+PASS backend/worker match YOUTUBE_CLIENT_SECRET
+PASS backend/worker match TIKTOK_CLIENT_KEY
+PASS backend/worker match TIKTOK_CLIENT_SECRET
+PASS frontend/backend public payment key match
+PASS backend live secret key format
+PASS production worker uses MongoDB
+PASS production worker cloud media
+PASS personal generation enabled
+PASS backend canonical callback
+PASS backend worker origin
+PASS video provider explicitly configured
+Local configuration check: 0 outstanding. No secrets printed. This does not verify hosted settings, provider permissions, actual generation, or payments. Exchange rate may be set in admin settings.
+Frontend build: passed
+Static Chromium shell layout: admin and creator at 1440 and 390 px, no horizontal overflow.
+Live GPU, authorization, payment, deployment not tested.

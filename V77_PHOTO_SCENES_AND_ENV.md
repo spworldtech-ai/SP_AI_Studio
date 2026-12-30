@@ -1,3 +1,5 @@
+> Historical guide — for current automation settings and GPU deployment, follow [AUTOMATION_ENABLED.md](AUTOMATION_ENABLED.md) and [GPU_PRODUCTION_SETUP.md](GPU_PRODUCTION_SETUP.md). Earlier disabled settings are not current production defaults.
+
 # Version 7.7.0 — original-photo projects and private configuration
 
 ## Changes

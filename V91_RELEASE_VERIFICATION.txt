@@ -1,0 +1,11 @@
+9.1.0 verification for this revision (not live acceptance)
+- Backend regression tests: 104 passed, 0 failed.
+- Worker regression tests: 42 passed, 0 failed. Provider contract/media fixtures are offline tests only.
+- Frontend npm run build: passed with blank credential placeholders; does not verify live payments.
+- Focused environment and scheduling tests: 8 passed (included in backend total).
+- All six .env/.env.sample files: live production configuration, automation enabled and empty credential placeholders.
+- Fresh npm ci could not complete: npm registry DNS unavailable and required packages were not cached. Existing test paths ran without fetching these packages. No fresh dependency install or full deployed integration was verified.
+- Actual video generation command: FAILED before inference. Wan model path is missing or not installed. No output file generated. Image-to-video unavailable.
+- Authenticated live worker diagnostic: stopped before request, private worker token absent in release. No hosted worker health confirmation.
+- Public backend landing page accessible through web retrieval; hosted frontend health and worker health were not accessible through that retrieval. This does not establish whether those services are down.
+- No live provider output, free-trial job, payment, social submission, Git push or deployment was performed.

@@ -1,12 +1,13 @@
 {
   "name": "sp-worldtech-studio-frontend",
-  "version": "7.7.0",
+  "version": "9.1.0",
   "private": true,
   "type": "module",
   "scripts": {
     "build": "node scripts/build.js",
     "configure:backend": "node --env-file-if-exists=.env scripts/set-backend.js",
-    "check:live": "node scripts/check-live.js"
+    "check:live": "node scripts/check-live.js",
+    "build:live": "node scripts/build-live.js"
   },
   "engines": {
     "node": "22.x"

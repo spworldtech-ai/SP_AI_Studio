@@ -44,35 +44,8 @@ worker-data-local/
 *.log
 
 
-.env
-.env.*
-!.env.sample
-node_modules/
-.vercel/
-dist/
-worker-data/
-worker-data-local/
-*.zip
-*.log
+# Local provider verification output
+verified-robot-output.mp4
+__pycache__/
 
-.env
-.env.*
-!.env.sample
-node_modules/
-.vercel/
-dist/
-worker-data/
-worker-data-local/
-*.zip
-*.log
-
-.env
-.env.*
-!.env.sample
-node_modules/
-.vercel/
-dist/
-worker-data/
-worker-data-local/
-*.zip
-*.log
+.env.configure-tmp

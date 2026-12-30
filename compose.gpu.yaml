@@ -1,0 +1,40 @@
+services:
+  gpu-worker:
+    build:
+      context: .
+      dockerfile: worker/Dockerfile.gpu
+    image: sp-worldtech-gpu-worker:local
+    env_file: worker/.env
+    environment:
+      NODE_ENV: production
+      PORT: '10000'
+      WORKER_CLOUD: 'true'
+      DATA_DIR: /data/media
+      LOCAL_MODEL_ROOT: /models
+      LOCAL_VIDEO_PYTHON: /opt/sp-video/bin/python
+      LOCAL_REQUIRE_SMOKE: 'true'
+      VIDEO_GENERATION_MODE: independent
+      VIDEO_AI_PROVIDER: local
+      VIDEO_AI_ALLOW_PAID: 'false'
+      HF_HOME: /data/hf
+      VIDEO_FONT_PATH: /usr/share/fonts/truetype/dejavu/DejaVuSans.ttf
+      VIDEO_FONT_BOLD_PATH: /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf
+      FFMPEG_PATH: ffmpeg
+      FFPROBE_PATH: ffprobe
+      TTS_PATH: espeak
+    volumes:
+      - models:/models
+      - media:/data
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    init: true
+    restart: unless-stopped
+    # No public HTTP port: existing Vercel gateway communicates via MongoDB RPC.
+volumes:
+  models:
+  media:

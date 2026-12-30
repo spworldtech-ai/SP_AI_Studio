@@ -12,3 +12,7 @@ test('worker scheduling disabled independently of generation and account readine
  const now=new Date('2026-12-21T09:00:00Z');const env={WORKER_GENERATE:'true',WORKER_DAILY_SCHEDULE:'false',GEMINI_API_KEY:'mock',DAILY_UTC_HOUR:'8'};
  assert.equal(scheduledDate(now,env,{youtube:true}),null);assert.equal(scheduledDate(now,{...env,WORKER_DAILY_SCHEDULE:'true',WORKER_GENERATE:'false'},{youtube:true}),null);
 });
+test('worker-owned production schedule prevents duplicate backend cron enqueue',async()=>{
+ const previous={...process.env},old=global.fetch;global.fetch=async()=>{throw Error('duplicate enqueue');};Object.assign(process.env,{CRON_SECRET:'test-cron',AUTO_GENERATE:'true',WORKER_DAILY_SCHEDULE:'true'});
+ try{const r=response();await daily({method:'GET',headers:{authorization:'Bearer test-cron'}},r);assert.deepEqual(r.body,{accepted:false,reason:'Persistent worker owns daily scheduling'});}finally{global.fetch=old;for(const k of ['CRON_SECRET','AUTO_GENERATE','WORKER_DAILY_SCHEDULE']){if(previous[k]===undefined)delete process.env[k];else process.env[k]=previous[k];}}
+});

@@ -1,0 +1,42 @@
+{
+  "wan21": {
+    "text": "Wan-AI/Wan2.1-T2V-1.3B-Diffusers",
+    "image": "Wan-AI/Wan2.1-I2V-14B-480P-Diffusers",
+    "textClass": "WanPipeline",
+    "imageClass": "WanImageToVideoPipeline",
+    "fps": 16,
+    "frames": 81,
+    "width": 832,
+    "height": 480
+  },
+  "wan22": {
+    "text": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+    "image": "Wan-AI/Wan2.2-I2V-A14B-Diffusers",
+    "textClass": "WanPipeline",
+    "imageClass": "WanImageToVideoPipeline",
+    "fps": 24,
+    "frames": 121,
+    "width": 832,
+    "height": 480
+  },
+  "ltx": {
+    "text": "Lightricks/LTX-Video",
+    "image": "Lightricks/LTX-Video",
+    "textClass": "LTXPipeline",
+    "imageClass": "LTXImageToVideoPipeline",
+    "fps": 24,
+    "frames": 121,
+    "width": 768,
+    "height": 512
+  },
+  "cogvideox": {
+    "text": "THUDM/CogVideoX-5b",
+    "image": "THUDM/CogVideoX-5b-I2V",
+    "textClass": "CogVideoXPipeline",
+    "imageClass": "CogVideoXImageToVideoPipeline",
+    "fps": 8,
+    "frames": 49,
+    "width": 720,
+    "height": 480
+  }
+}

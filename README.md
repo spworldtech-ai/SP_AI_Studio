@@ -1,3 +1,11 @@
+# Current configuration: automatic generation and approved publishing enabled
+
+Read [AUTOMATION_ENABLED.md](AUTOMATION_ENABLED.md) and [GPU_PRODUCTION_SETUP.md](GPU_PRODUCTION_SETUP.md) first. These supersede all earlier deployment instructions, including historical instructions below that recommend disabling automation or running the older CPU daemon. All four automation switches are true in the private backend/worker files and samples. No actual GPU readiness or live deployment is claimed.
+
+# Version 9.0.0 — deployment candidate
+
+Read [V90_PRODUCTION_VIDEO_README.md](V90_PRODUCTION_VIDEO_README.md) for genuine video provider setup, limitations, and acceptance checks. Older release notes are historical and do not describe current video behavior.
+
 # Current release: v7.6.0
 
 Read [V76_MEDIA_AND_ACCESS.md](V76_MEDIA_AND_ACCESS.md) for current pricing, trial and media changes. Use the existing frontend, backend and worker deployment settings. Older notes below are historical.
@@ -40,3 +48,6 @@ The backend `.env` and `.env.sample` contain the complete requested variable gro
 
 ## Latest reliability update
 See [V71_RELIABILITY_REVIEW.md](V71_RELIABILITY_REVIEW.md) for the current v7.1 behavior and verification checklist. Older release notes describe historical behavior.
+
+## GPU production deployment
+Use [GPU_PRODUCTION_SETUP.md](GPU_PRODUCTION_SETUP.md) for the new GPU worker and gateway-only Vercel architecture. Older CPU daemon deployment instructions are historical.

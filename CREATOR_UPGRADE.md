@@ -1,3 +1,5 @@
+> Historical guide — for current automation settings and GPU deployment, follow [AUTOMATION_ENABLED.md](AUTOMATION_ENABLED.md) and [GPU_PRODUCTION_SETUP.md](GPU_PRODUCTION_SETUP.md). Earlier disabled settings are not current production defaults.
+
 # Creator Studio upgrade — deployment and limitations
 
 Deploy `frontend` and `backend` as separate Vercel projects. The root deployment is intentionally disabled. Run the persistent `backend` worker on its own host using the existing Dockerfile. The worker must use MongoDB and the same database as the backend API, a persistent disk, `WORKER_GENERATE=true`, and its authenticated HTTPS endpoint must be configured in the backend `WORKER_URL`. No changes were made to existing automated social scheduling or its approval gate. Only the fixed verified Google administrator can access existing publishing/configuration routes. Other verified Google identities receive a creator session. Their user records are created on first commerce API visit.

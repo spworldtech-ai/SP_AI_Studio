@@ -4,3 +4,5 @@
 .admin-product-demos{padding:12px 0 20px;border-bottom:1px solid #36506d}.sp-demo-group{max-width:560px;margin:8px 0}.sp-product-video{width:100%;aspect-ratio:16/9;background:#071323;object-fit:contain;border-radius:10px;display:block}.sp-demo-label{font-size:.85rem;color:#a7bdd5;margin:0 0 8px}.sp-demo-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.sp-demo-tabs button{font-size:.8rem;padding:8px 10px}.sp-demo-tabs button[aria-pressed=true]{border-color:#58d7cc;color:#8ee9ee}
 
 .sp-revenue-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:12px}.sp-revenue-card{padding:14px;border:1px solid #36506d;border-radius:12px;background:#102139;color:#e2efff}.sp-revenue-card h3{margin:0 0 8px}.sp-revenue-card p{font-size:.88rem;margin:6px 0}.sp-revenue-card details{margin-top:10px}
+
+.sp-demo-source{color:#a8c4da;font-size:.78rem;line-height:1.45;margin:8px 0}.sp-product-video{background:#081725;object-fit:contain}.sp-demo-tabs button{min-height:42px}

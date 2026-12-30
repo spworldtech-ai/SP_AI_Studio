@@ -1,6 +1,6 @@
 {
   "name": "sp-worldtech-ai-studio",
-  "version": "7.7.0",
+  "version": "9.1.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -9,7 +9,8 @@
     "db:check": "npm --prefix worker run db:check",
     "env:init": "node scripts/init-env.js",
     "build": "node scripts/build.js",
-    "check:production": "node scripts/check-production.js"
+    "check:production": "node scripts/check-production.js",
+    "configure:live": "node scripts/configure-live.js"
   },
   "engines": {
     "node": "22.x"

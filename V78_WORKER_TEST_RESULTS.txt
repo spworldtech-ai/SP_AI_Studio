@@ -1,0 +1,224 @@
+
+> sp-worldtech-ai-studio-worker@7.8.0 test
+> node --test tests/*.test.js
+
+TAP version 13
+# Subtest: FFmpeg generates a separate branded MP4 without modifying the clean master
+ok 1 - FFmpeg generates a separate branded MP4 without modifying the clean master
+  ---
+  duration_ms: 791.200761
+  type: 'test'
+  ...
+# Subtest: gateway checks exact bearer and known methods
+ok 2 - gateway checks exact bearer and known methods
+  ---
+  duration_ms: 1.773533
+  type: 'test'
+  ...
+# Subtest: signed previews expire and are scoped to media id
+ok 3 - signed previews expire and are scoped to media id
+  ---
+  duration_ms: 2.369579
+  type: 'test'
+  ...
+# Subtest: RPC encrypts operator credentials and rejects tampering
+ok 4 - RPC encrypts operator credentials and rejects tampering
+  ---
+  duration_ms: 4.0747
+  type: 'test'
+  ...
+# Subtest: Vercel worker has one independent daemon and gateway
+ok 5 - Vercel worker has one independent daemon and gateway
+  ---
+  duration_ms: 1.024419
+  type: 'test'
+  ...
+# Subtest: gateway rejects anonymous requests and unsigned previews before database access
+ok 6 - gateway rejects anonymous requests and unsigned previews before database access
+  ---
+  duration_ms: 0.794813
+  type: 'test'
+  ...
+# Subtest: OAuth connection storage encrypts tokens, persists rotation and disconnects
+ok 7 - OAuth connection storage encrypts tokens, persists rotation and disconnects
+  ---
+  duration_ms: 10.108262
+  type: 'test'
+  ...
+# Subtest: MongoDB connection records survive restart, encrypt secrets and preserve disconnects
+ok 8 - MongoDB connection records survive restart, encrypt secrets and preserve disconnects
+  ---
+  duration_ms: 4.391486
+  type: 'test'
+  ...
+# Subtest: production worker cannot open sandbox commerce collections
+ok 9 - production worker cannot open sandbox commerce collections
+  ---
+  duration_ms: 1.915467
+  type: 'test'
+  ...
+# Subtest: provider readiness requires actual successful model metadata response and never assumes access from credentials
+ok 10 - provider readiness requires actual successful model metadata response and never assumes access from credentials
+  ---
+  duration_ms: 47.760942
+  type: 'test'
+  ...
+# Subtest: daily distribution, distinct IDs and deterministic scheduling
+ok 11 - daily distribution, distinct IDs and deterministic scheduling
+  ---
+  duration_ms: 2.363119
+  type: 'test'
+  ...
+# Subtest: bad dates rejected
+ok 12 - bad dates rejected
+  ---
+  duration_ms: 0.249845
+  type: 'test'
+  ...
+# Subtest: disclosure and default private visibility
+ok 13 - disclosure and default private visibility
+  ---
+  duration_ms: 0.236545
+  type: 'test'
+  ...
+# Subtest: real local narrated MP4 render
+ok 14 - real local narrated MP4 render
+  ---
+  duration_ms: 3488.869127
+  type: 'test'
+  ...
+# Subtest: real landscape 720p video profile has intended dimensions
+ok 15 - real landscape 720p video profile has intended dimensions
+  ---
+  duration_ms: 4353.880307
+  type: 'test'
+  ...
+# Subtest: daily schedule waits for an authorized destination and configured generation
+ok 16 - daily schedule waits for an authorized destination and configured generation
+  ---
+  duration_ms: 1.035165
+  type: 'test'
+  ...
+# Subtest: four direct API upload flows with mocked responses
+ok 17 - four direct API upload flows with mocked responses
+  ---
+  duration_ms: 24.174547
+  type: 'test'
+  ...
+# Subtest: rejects unrecognized destinations and invalid video
+ok 18 - rejects unrecognized destinations and invalid video
+  ---
+  duration_ms: 0.340471
+  type: 'test'
+  ...
+# Subtest: MongoDB adapter inserts unique records, persists approval and loads across instances (mock collection)
+ok 19 - MongoDB adapter inserts unique records, persists approval and loads across instances (mock collection)
+  ---
+  duration_ms: 2.887657
+  type: 'test'
+  ...
+# Subtest: local disk store survives reopening; migration inserts never overwrite existing jobs
+ok 20 - local disk store survives reopening; migration inserts never overwrite existing jobs
+  ---
+  duration_ms: 4.293008
+  type: 'test'
+  ...
+# Subtest: production defaults to MongoDB and rejects missing URI and file fallback
+ok 21 - production defaults to MongoDB and rejects missing URI and file fallback
+  ---
+  duration_ms: 0.534783
+  type: 'test'
+  ...
+# Subtest: voice generation creates a real MP3 audio stream
+ok 22 - voice generation creates a real MP3 audio stream
+  ---
+  duration_ms: 392.038033
+  type: 'test'
+  ...
+# Subtest: failed subscription job restores the original membership allowance once, never creates wallet credit
+ok 23 - failed subscription job restores the original membership allowance once, never creates wallet credit
+  ---
+  duration_ms: 33.881205
+  type: 'test'
+  ...
+# Subtest: music montage accepts two images and creates a playable branded MP4 with audio
+ok 24 - music montage accepts two images and creates a playable branded MP4 with audio
+  ---
+  duration_ms: 9937.408796
+  type: 'test'
+  ...
+# Subtest: drama renders all uploaded photos in their original order
+ok 25 - drama renders all uploaded photos in their original order
+  ---
+  duration_ms: 7153.71486
+  type: 'test'
+  ...
+# Subtest: Gemini text request produces visible result and does not expose provider error bodies
+ok 26 - Gemini text request produces visible result and does not expose provider error bodies
+  ---
+  duration_ms: 31.77276
+  type: 'test'
+  ...
+# Subtest: text job completes in commerce collection without FFmpeg or media upload
+ok 27 - text job completes in commerce collection without FFmpeg or media upload
+  ---
+  duration_ms: 0.709565
+  type: 'test'
+  ...
+# Subtest: image provider mocked response is converted to actual PNG
+ok 28 - image provider mocked response is converted to actual PNG
+  ---
+  duration_ms: 307.328854
+  type: 'test'
+  ...
+# Subtest: scene grouping preserves all narration instead of dropping excess lines
+ok 29 - scene grouping preserves all narration instead of dropping excess lines
+  ---
+  duration_ms: 1.636327
+  type: 'test'
+  ...
+# Subtest: worker restart refunds interrupted jobs exactly once
+ok 30 - worker restart refunds interrupted jobs exactly once
+  ---
+  duration_ms: 0.709656
+  type: 'test'
+  ...
+# Subtest: music export keeps the selected video duration when supplied audio is shorter
+ok 31 - music export keeps the selected video duration when supplied audio is shorter
+  ---
+  duration_ms: 9688.44515
+  type: 'test'
+  ...
+# Subtest: opt-in scene illustrations use image provider and produce a real branded video
+ok 32 - opt-in scene illustrations use image provider and produce a real branded video
+  ---
+  duration_ms: 5287.125066
+  type: 'test'
+  ...
+# Subtest: independent provider produces local plan without fetch and revenue route is GET-only
+ok 33 - independent provider produces local plan without fetch and revenue route is GET-only
+  ---
+  duration_ms: 1.076227
+  type: 'test'
+  ...
+# Subtest: local image contact sheet and music montage preserve ordered photos with individual captions
+ok 34 - local image contact sheet and music montage preserve ordered photos with individual captions
+  ---
+  duration_ms: 6815.653628
+  type: 'test'
+  ...
+# Subtest: worker auth, dedupe and approval gate without external requests
+ok 35 - worker auth, dedupe and approval gate without external requests
+  ---
+  duration_ms: 304.720703
+  type: 'test'
+  ...
+1..35
+# tests 35
+# suites 0
+# pass 35
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 18256.243065

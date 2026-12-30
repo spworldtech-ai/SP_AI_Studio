@@ -5,8 +5,9 @@ import {join} from 'node:path';
 const run=promisify(execFile);
 export async function stageFont(dir,{bold=false}={}) {
   const name=bold?'sp-bold.ttf':'sp-regular.ttf';
-  const configured=process.env[bold?'VIDEO_FONT_BOLD_PATH':'VIDEO_FONT_PATH'];
   const windows=process.platform==='win32';
+  const raw=process.env[bold?'VIDEO_FONT_BOLD_PATH':'VIDEO_FONT_PATH'];
+  const configured=!windows&&/^[A-Za-z]:[\\/]/.test(raw||'')?undefined:raw;
   const source=configured||(windows?join(process.env.WINDIR||'C:\\Windows','Fonts',bold?'arialbd.ttf':'arial.ttf'):join('/usr/share/fonts/truetype/dejavu',bold?'DejaVuSans-Bold.ttf':'DejaVuSans.ttf'));
   try {await copyFile(source,join(dir,name));} catch(error){throw new Error(`Video font unavailable: ${source}. Set ${bold?'VIDEO_FONT_BOLD_PATH':'VIDEO_FONT_PATH'} to an installed TTF font.`,{cause:error});}
   return name;

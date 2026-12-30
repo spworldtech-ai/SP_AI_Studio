@@ -1,3 +1,5 @@
+> Historical guide — for current automation settings and GPU deployment, follow [AUTOMATION_ENABLED.md](AUTOMATION_ENABLED.md) and [GPU_PRODUCTION_SETUP.md](GPU_PRODUCTION_SETUP.md). Earlier disabled settings are not current production defaults.
+
 # SP WORLDTECH AI Studio — social and creator repair
 
 Based on the Google Login / Paystack v6.1 archive. The frontend, backend and worker remain separate. No production deployment or live provider request was performed.

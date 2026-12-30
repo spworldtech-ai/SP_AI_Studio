@@ -11,4 +11,5 @@ check('frontend/backend public payment key match',/^pk_live_[A-Za-z0-9]+$/.test(
 check('backend live secret key format',/^sk_live_[A-Za-z0-9]+$/.test(b.PAYSTACK_SECRET_KEY||''));
 check('production worker uses MongoDB',w.STORAGE_MODE==='mongodb');check('production worker cloud media',w.WORKER_CLOUD==='true');check('personal generation enabled',w.PERSONAL_GENERATE==='true');
 check('backend canonical callback',b.GOOGLE_REDIRECT_URI==='https://aistudio.spworldtech.com/api/oauth/google');check('backend worker origin',b.WORKER_URL==='https://worker.aistudio.spworldtech.com');
+check('video provider explicitly configured',['omni','wan','local'].includes(w.VIDEO_AI_PROVIDER));if(w.VIDEO_AI_PROVIDER==='omni')check('paid model explicitly authorized',w.VIDEO_AI_ALLOW_PAID==='true');if(w.VIDEO_AI_PROVIDER==='wan')check('local Wan text-to-video model path configured',present(w,'WAN_T2V_MODEL_DIR'));
 console.log(`Local configuration check: ${failures} outstanding. No secrets printed. This does not verify hosted settings, provider permissions, actual generation, or payments. Exchange rate may be set in admin settings.`);process.exitCode=failures?1:0;

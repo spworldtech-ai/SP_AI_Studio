@@ -1,3 +1,5 @@
+> Historical guide — for current automation settings and GPU deployment, follow [AUTOMATION_ENABLED.md](AUTOMATION_ENABLED.md) and [GPU_PRODUCTION_SETUP.md](GPU_PRODUCTION_SETUP.md). Earlier disabled settings are not current production defaults.
+
 # SP WORLDTECH AI STUDIO — three-project deployment (v6.1 worker architecture)
 
 This archive preserves the v6 frontend and backend API and adds a separately deployable `worker/` project for Vercel. Deploy the three directories as three distinct Vercel projects. The worker project contains a public HTTP gateway (authenticated control routes), and a private Vercel Daemon that processes jobs using FFmpeg/eSpeak. The gateway and daemon communicate via encrypted MongoDB RPC records; generated files are stored in MongoDB GridFS and served by short-lived signed URLs. The old `backend/worker/` source is retained for regression tests and legacy local operation only. Do not run it against the same production database concurrently with the new daemon.

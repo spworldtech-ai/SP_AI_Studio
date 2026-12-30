@@ -9,3 +9,5 @@
 .sp-revenue-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:12px}.sp-revenue-card{padding:14px;border:1px solid #36506d;border-radius:12px;background:#102139;color:#e2efff}.sp-revenue-card h3{margin:0 0 8px}.sp-revenue-card p{font-size:.88rem;margin:6px 0}.sp-revenue-card details{margin-top:10px}
 
 .sp-photo-scene{display:grid;grid-template-columns:90px minmax(0,1fr);gap:12px;align-items:start;margin:10px 0;padding:10px;border:1px solid #8490a044;border-radius:10px}.sp-photo-scene img{width:90px;height:80px;object-fit:contain;background:#14243d;border-radius:6px}.sp-photo-scene textarea{width:100%;min-height:70px}.sp-photo-scene label{overflow-wrap:anywhere}
+
+.sp-demo-source{color:#a8c4da;font-size:.78rem;line-height:1.45;margin:8px 0}.sp-product-video{background:#081725;object-fit:contain}.sp-demo-tabs button{min-height:42px}

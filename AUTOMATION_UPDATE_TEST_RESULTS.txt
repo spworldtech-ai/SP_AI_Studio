@@ -1,0 +1,102 @@
+Automation configuration update: 15 focused Node.js tests passed, zero failed. All four flags true in both private backend/worker envs and samples. All other bytes of private envs preserved; frontend env unchanged. Compose reads worker/.env without overriding flags. Duplicate scheduler guard and missing-account guard tested. Actual GPU inference, hosted configuration, payment, publishing and full test suite not run.
+
+TAP version 13
+# Subtest: Vercel cron rejects unauthorized calls and false never contacts worker
+ok 1 - Vercel cron rejects unauthorized calls and false never contacts worker
+  ---
+  duration_ms: 1.867124
+  type: 'test'
+  ...
+# Subtest: worker scheduling disabled independently of generation and account readiness
+ok 2 - worker scheduling disabled independently of generation and account readiness
+  ---
+  duration_ms: 0.288293
+  type: 'test'
+  ...
+# Subtest: worker-owned production schedule prevents duplicate backend cron enqueue
+ok 3 - worker-owned production schedule prevents duplicate backend cron enqueue
+  ---
+  duration_ms: 0.827182
+  type: 'test'
+  ...
+# Subtest: production shared backend env and Docker port agree
+ok 4 - production shared backend env and Docker port agree
+  ---
+  duration_ms: 1.236236
+  type: 'test'
+  ...
+# Subtest: serverless and frontend env stay separate; nested secrets excluded
+ok 5 - serverless and frontend env stay separate; nested secrets excluded
+  ---
+  duration_ms: 1.487183
+  type: 'test'
+  ...
+# Subtest: single backend environment with hosted overrides and no duplicate templates
+ok 6 - single backend environment with hosted overrides and no duplicate templates
+  ---
+  duration_ms: 1.470528
+  type: 'test'
+  ...
+# Subtest: production settings enable generation and reviewed publication without authorizing paid inference
+ok 7 - production settings enable generation and reviewed publication without authorizing paid inference
+  ---
+  duration_ms: 2.271811
+  type: 'test'
+  ...
+# Subtest: configuration repairs duplicate modes and preserves unrelated secret values without exposing them
+ok 8 - configuration repairs duplicate modes and preserves unrelated secret values without exposing them
+  ---
+  duration_ms: 1.765451
+  type: 'test'
+  ...
+# Subtest: backend and GPU worker production templates have all automation enabled; private configs agree when present
+ok 9 - backend and GPU worker production templates have all automation enabled; private configs agree when present
+  ---
+  duration_ms: 1.950489
+  type: 'test'
+  ...
+# Subtest: worker schedules at configured UTC hour with authorized account; does not schedule without one
+ok 10 - worker schedules at configured UTC hour with authorized account; does not schedule without one
+  ---
+  duration_ms: 8.859704
+  type: 'test'
+  ...
+# Subtest: GPU Compose loads worker env and does not override automation flags
+ok 11 - GPU Compose loads worker env and does not override automation flags
+  ---
+  duration_ms: 2.68389
+  type: 'test'
+  ...
+# Subtest: GPU deployment supplies Python, CUDA wheel, persistent storage, and a single remote daemon
+ok 12 - GPU deployment supplies Python, CUDA wheel, persistent storage, and a single remote daemon
+  ---
+  duration_ms: 1.945322
+  type: 'test'
+  ...
+# Subtest: production model readiness fails closed without matching per-mode smoke receipt
+ok 13 - production model readiness fails closed without matching per-mode smoke receipt
+  ---
+  duration_ms: 26.314805
+  type: 'test'
+  ...
+# Subtest: worker sample has no secrets, GPU-specific paths and enabled automation defaults
+ok 14 - worker sample has no secrets, GPU-specific paths and enabled automation defaults
+  ---
+  duration_ms: 2.053303
+  type: 'test'
+  ...
+# Subtest: daily schedule waits for an authorized destination and configured generation
+ok 15 - daily schedule waits for an authorized destination and configured generation
+  ---
+  duration_ms: 2.116388
+  type: 'test'
+  ...
+1..15
+# tests 15
+# suites 0
+# pass 15
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 246.575222

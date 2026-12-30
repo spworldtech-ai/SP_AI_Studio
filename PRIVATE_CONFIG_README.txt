@@ -1,1 +1,6 @@
-Only frontend/.env and backend/.env contain live local configuration. They are preserved unchanged. The worker uses backend/.env; hosting settings must be configured independently. Both .env.sample files are safe templates, not live credentials. Never commit actual .env files or share this archive. Old sample files contained credentials; if they were committed or shared, rotate affected credentials securely, coordinating any connection-encryption key rotation with migration of encrypted records. No live hosted configuration has been accessed or changed.
+PRIVATE ARCHIVE - DO NOT SHARE OR COMMIT.
+Each of frontend, backend and worker contains .env and .env.sample.
+The private .env files preserve available values from the original uploaded project; the sample files contain no database connection string or private credentials.
+Original database credentials were present in sample files; rotate the database password before reuse and update both private environments and hosted configuration.
+Missing external credentials and existing deployment secrets remain blank. Recover them from their authorized sources; do not replace the existing connection encryption key for an existing database.
+Hosted environments were not accessed or changed. See ENV_CONFIGURATION.md.

@@ -1,0 +1,5 @@
+// Original, curated illustration library. Never represents an AI-generated image.
+import {readFile} from 'node:fs/promises';
+const scenes=[[/good samaritan|compassionate stranger/i,'samaritan'],[/wise builder|solid foundation/i,'builder'],[/ruth and naomi/i,'ruth'],[/lost sheep|shepherd/i,'shepherd'],[/gratitude|forgiveness|kindness|serving others|faith and patience|hope during uncertainty/i,'faith'],[/robot|robotic/i,'robot'],[/satellite/i,'satellite'],[/version control|programming|python|react components|automated tests|apis connect/i,'coding'],[/neural networks|inference|training data|cloud storage|containers|load balancer/i,'lab'],[/inventory|crm|dashboards|workflows/i,'business']];
+export function localArtKind(text){return scenes.find(([pattern])=>pattern.test(String(text||'')))?.[1]||null;}
+export async function localSceneArt(text,index=0){const kind=localArtKind(text);if(!kind)return null;const data=await readFile(new URL('./scene-art/'+kind+'-'+(index%2)+'.jpg',import.meta.url));return 'data:image/jpeg;base64,'+data.toString('base64');}

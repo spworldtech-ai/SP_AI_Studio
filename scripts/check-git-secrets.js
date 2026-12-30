@@ -9,7 +9,7 @@ const git=(args)=>execFileSync('git',args,{cwd:root,maxBuffer:32*1024*1024});
 const paths=git(['ls-files','-z']).toString().split('\0').filter(Boolean);
 const secrets=[];
 const sensitive=/(?:TOKEN|SECRET|KEY|PASSWORD|MONGODB_URI|CLIENT_ID|APP_ID)$/;
-for(const file of ['frontend/.env','backend/.env'])if(existsSync(resolve(root,file))){
+for(const file of ['frontend/.env','backend/.env','worker/.env'])if(existsSync(resolve(root,file))){
  const env=parseEnv(readFileSync(resolve(root,file),'utf8'));
  for(const [key,value] of Object.entries(env))if(sensitive.test(key)&&value.length>=12){secrets.push([key,value]);if(key==='MONGODB_URI'){try{const password=decodeURIComponent(new URL(value).password);if(password.length>=8)secrets.push(['MONGODB_PASSWORD',password]);}catch{}}}
 }
